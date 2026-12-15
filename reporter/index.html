@@ -67,6 +67,12 @@
     }
     .btn-primary:disabled { opacity: 0.6; }
 
+    .forgot-link-wrap { text-align: right; margin-top: 10px; }
+    .forgot-link {
+      background: none; border: none; color: #b91c1c; font-family: inherit;
+      font-size: 13px; font-weight: 800; text-decoration: underline; cursor: pointer;
+    }
+
     .otp-verify-box {
       background: #eff6ff; border: 1.5px solid #93c5fd; border-radius: 10px;
       padding: 11px; margin-bottom: 12px; display: none;
@@ -139,7 +145,7 @@
         <button class="sub-tab" id="tabRegBtn" onclick="switchRepAuth('register')">కొత్త రిపోర్టర్ రిజిస్టర్</button>
       </div>
 
-      <!-- Login Form (Mobile Number OR Reporter ID) -->
+      <!-- 1. Login Form (Mobile Number OR Reporter ID) -->
       <div id="repLoginForm">
         <div class="field">
           <label>మొబైల్ నంబర్ (Mobile) లేదా రిపోర్టర్ ID (ఉదా: LG-REP-1001)</label>
@@ -150,9 +156,54 @@
           <input type="password" id="loginRepPass" placeholder="మీరు పెట్టుకున్న పాస్‌వర్డ్ ఎంటర్ చేయండి" />
         </div>
         <button class="btn-primary" id="loginBtn" onclick="loginReporter()">లాగిన్ అవ్వండి ➔</button>
+        <div class="forgot-link-wrap">
+          <button type="button" class="forgot-link" onclick="switchRepAuth('forgot')">పాస్‌వర్డ్ మర్చిపోయారా? (Forgot Password)</button>
+        </div>
       </div>
 
-      <!-- Register Form with Real Email OTP & Custom Password -->
+      <!-- 2. Forgot Password Form (Reset via Email OTP) -->
+      <div id="repForgotForm" style="display:none;">
+        <div style="background:#fefce8;border:1px solid #fde047;border-radius:9px;padding:10px;margin-bottom:12px;font-size:12.5px;color:#854d0e;font-weight:700;">
+          🔑 మీరు రిజిస్టర్ అయిన Email ID ఎంటర్ చేసి OTP ద్వారా కొత్త పాస్‌వర్డ్ పెట్టుకోండి:
+        </div>
+
+        <div class="field">
+          <label>మీ రిజిస్టర్డ్ ఈమెయిల్ ఐడి (Registered Email ID)</label>
+          <div class="otp-row">
+            <input type="email" id="forgotEmail" placeholder="example@gmail.com" />
+            <button type="button" class="btn-otp" id="sendForgotOtpBtn" onclick="sendForgotOTP()">OTP పంపండి</button>
+          </div>
+        </div>
+
+        <div class="otp-verify-box" id="forgotOtpVerifyBox">
+          <label style="display:block;font-size:12px;font-weight:800;color:#1e40af;margin-bottom:4px;">మీ ఈమెయిల్‌కు వచ్చిన 6 అంకెల OTP ఎంటర్ చేయండి:</label>
+          <div class="otp-row">
+            <input type="text" id="forgotOtpCode" placeholder="6 అంకెల OTP కోడ్" maxlength="6" />
+            <button type="button" class="btn-otp" style="background:#16a34a;" id="verifyForgotOtpBtn" onclick="verifyForgotOTP()">వెరిఫై ✓</button>
+          </div>
+        </div>
+
+        <div id="forgotNewPassFields" style="display:none;">
+          <div class="verified-tag" style="display:block;">✅ ఈమెయిల్ వెరిఫై అయింది! ఇప్పుడు కొత్త పాస్‌వర్డ్ పెట్టుకోండి:</div>
+          <div class="grid-2">
+            <div class="field">
+              <label>కొత్త పాస్‌వర్డ్ (New Password)</label>
+              <input type="password" id="forgotNewPass" placeholder="కొత్త పాస్‌వర్డ్" />
+            </div>
+            <div class="field">
+              <label>మళ్లీ ఎంటర్ చేయండి</label>
+              <input type="password" id="forgotConfirmPass" placeholder="నిర్ధారించండి" />
+            </div>
+          </div>
+          <button class="btn-primary" id="resetPassBtn" onclick="resetReporterPassword()">పాస్‌వర్డ్ మార్చి లాగిన్ అవ్వండి ✓</button>
+        </div>
+
+        <div style="text-align:center;margin-top:12px;">
+          <button type="button" class="forgot-link" style="color:#0f172a;" onclick="switchRepAuth('login')">← తిరిగి లాగిన్ పేజీకి వెళ్ళండి</button>
+        </div>
+      </div>
+
+      <!-- 3. Register Form with Real Email OTP & Custom Password -->
       <div id="repRegisterForm" style="display:none;">
         <div class="field">
           <label>రిపోర్టర్ రకం ఎంచుకోండి</label>
@@ -197,7 +248,7 @@
         <div class="grid-2">
           <div class="field">
             <label>మీకు నచ్చిన పాస్‌వర్డ్ పెట్టుకోండి</label>
-            <input type="password" id="regCustomPass" placeholder="కనీసం 6 అక్షరాలు/అంకెలు" />
+            <input type="password" id="regCustomPass" placeholder="కనీసం 4 అక్షరాలు/అంకెలు" />
           </div>
           <div class="field">
             <label>పాస్‌వర్డ్ నిర్ధారించండి</label>
@@ -235,7 +286,7 @@
           <div>
             <span class="rep-badge" id="dashBadge">L &amp; G రిపోర్టర్</span>
             <h2 id="dashName" style="font-size:18px;font-weight:800;"></h2>
-            <div class="id-highlight-box" id="dashIdText">🆔 ID: LG-REP-0000</div>
+            <div class="id-highlight-box" id="dashIdText">🆔 Identify Number: LG-REP-0000</div>
             <div id="dashLocText" style="font-size:11.5px;color:#cbd5e1;margin-top:5px;"></div>
           </div>
           <button onclick="logoutReporter()" style="background:#ef4444;color:#fff;border:none;padding:6px 11px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer;">లాగౌట్</button>
@@ -384,6 +435,7 @@
     let selectedPhotoFile = null;
     let isEmailVerified = false;
     let verifiedEmailAddress = '';
+    let forgotVerifiedEmail = '';
 
     function timeAgo(dateString) {
       if (!dateString) return 'ఇప్పుడే';
@@ -431,68 +483,145 @@
     }
 
     function switchRepAuth(mode) {
-      document.getElementById('tabLoginBtn').classList.toggle('active', mode === 'login');
+      document.getElementById('tabLoginBtn').classList.toggle('active', mode === 'login' || mode === 'forgot');
       document.getElementById('tabRegBtn').classList.toggle('active', mode === 'register');
       document.getElementById('repLoginForm').style.display = mode === 'login' ? 'block' : 'none';
       document.getElementById('repRegisterForm').style.display = mode === 'register' ? 'block' : 'none';
+      document.getElementById('repForgotForm').style.display = mode === 'forgot' ? 'block' : 'none';
     }
 
     function togglePaperNameField() {
       document.getElementById('paperNameWrap').style.display = document.getElementById('regType').value === 'paper' ? 'block' : 'none';
     }
 
-    // 1. Send Real Email OTP via Supabase Auth
-    async function sendEmailOTP() {
-      const email = document.getElementById('regEmail').value.trim();
+    // ==================== FORGOT PASSWORD FLOW ====================
+    async function sendForgotOTP() {
+      const email = document.getElementById('forgotEmail').value.trim().toLowerCase();
       if (!email || !email.includes('@')) {
-        alert('దయచేసి సరైన ఈమెయిల్ ఐడి (Email ID) ఎంటర్ చేయండి.');
+        alert('దయచేసి మీరు రిజిస్టర్ అయిన Email ID ఎంటర్ చేయండి.'); return;
+      }
+
+      const btn = document.getElementById('sendForgotOtpBtn');
+      btn.disabled = true; btn.textContent = 'చెక్ చేస్తోంది...';
+
+      // Check if email exists in reporters table
+      const { data: repData } = await db.from('reporters').select('id').ilike('email', email).limit(1);
+      if (!repData || repData.length === 0) {
+        btn.disabled = false; btn.textContent = 'OTP పంపండి';
+        alert('ఈ Email ID తో ఏ రిపోర్టర్ అకౌంట్ రిజిస్టర్ కాలేదు! దయచేసి సరైన ఈమెయిల్ ఇవ్వండి.');
         return;
       }
+
+      const { error } = await db.auth.signInWithOtp({ email: email });
+      btn.disabled = false; btn.textContent = 'మళ్లీ పంపండి';
+
+      if (error) {
+        alert('OTP పంపడంలో లోపం: ' + error.message); return;
+      }
+
+      document.getElementById('forgotOtpVerifyBox').style.display = 'block';
+      alert('✅ మీ ఈమెయిల్ (' + email + ') కు 6 అంకెల OTP పంపబడింది.');
+    }
+
+    async function verifyForgotOTP() {
+      const email = document.getElementById('forgotEmail').value.trim().toLowerCase();
+      const token = document.getElementById('forgotOtpCode').value.trim();
+      if (token.length < 6) {
+        alert('6 అంకెల OTP కోడ్ ఎంటర్ చేయండి.'); return;
+      }
+
+      const btn = document.getElementById('verifyForgotOtpBtn');
+      btn.disabled = true; btn.textContent = 'చెక్ చేస్తోంది...';
+
+      const { error } = await db.auth.verifyOtp({ email: email, token: token, type: 'email' });
+      btn.disabled = false; btn.textContent = 'వెరిఫై ✓';
+
+      if (error) {
+        alert('తప్పు OTP లేదా సమయం ముగిసింది!'); return;
+      }
+
+      forgotVerifiedEmail = email;
+      document.getElementById('forgotOtpVerifyBox').style.display = 'none';
+      document.getElementById('forgotNewPassFields').style.display = 'block';
+      document.getElementById('forgotEmail').readOnly = true;
+      document.getElementById('sendForgotOtpBtn').style.display = 'none';
+    }
+
+    async function resetReporterPassword() {
+      const newPass = document.getElementById('forgotNewPass').value.trim();
+      const confirmPass = document.getElementById('forgotConfirmPass').value.trim();
+      if (newPass.length < 4) {
+        alert('కనీసం 4 అక్షరాలు లేదా అంకెల కొత్త పాస్‌వర్డ్ పెట్టుకోండి.'); return;
+      }
+      if (newPass !== confirmPass) {
+        alert('రెండు పాస్‌వర్డ్‌లు ఒకేలా లేవు!'); return;
+      }
+
+      const btn = document.getElementById('resetPassBtn');
+      btn.disabled = true; btn.textContent = 'అప్‌డేట్ అవుతోంది...';
+
+      const { data, error } = await db
+        .from('reporters')
+        .update({ password: newPass })
+        .ilike('email', forgotVerifiedEmail)
+        .select()
+        .single();
+
+      btn.disabled = false; btn.textContent = 'పాస్‌వర్డ్ మార్చి లాగిన్ అవ్వండి ✓';
+
+      if (error || !data) {
+        alert('పాస్‌వర్డ్ మార్చడంలో లోపం: ' + (error ? error.message : '')); return;
+      }
+
+      alert('✅ మీ కొత్త పాస్‌వర్డ్ సేవ్ అయింది! మీ Identify ID: ' + data.reporter_code);
+      currentReporter = data;
+      localStorage.setItem('lg_reporter_session', JSON.stringify(data));
+      renderReporterDashboard();
+    }
+
+    // ==================== REGISTRATION OTP FLOW ====================
+    async function sendEmailOTP() {
+      const email = document.getElementById('regEmail').value.trim().toLowerCase();
+      if (!email || !email.includes('@')) {
+        alert('దయచేసి సరైన ఈమెయిల్ ఐడి (Email ID) ఎంటర్ చేయండి.'); return;
+      }
       const btn = document.getElementById('sendOtpBtn');
-      btn.disabled = true;
-      btn.textContent = 'పంపుతోంది...';
+      btn.disabled = true; btn.textContent = 'పంపుతోంది...';
 
       const { error } = await db.auth.signInWithOtp({
         email: email,
         options: { shouldCreateUser: true }
       });
 
-      btn.disabled = false;
-      btn.textContent = 'మళ్లీ పంపండి';
+      btn.disabled = false; btn.textContent = 'మళ్లీ పంపండి';
 
       if (error) {
-        alert('OTP పంపడంలో లోపం: ' + error.message);
-        return;
+        alert('OTP పంపడంలో లోపం: ' + error.message); return;
       }
 
       document.getElementById('otpVerifyBox').style.display = 'block';
       alert('✅ మీ ఈమెయిల్ (' + email + ') కు 6 అంకెల OTP పంపబడింది. మీ Gmail/Inbox (లేదా Spam) చెక్ చేసి OTP ఎంటర్ చేయండి.');
     }
 
-    // 2. Verify Email OTP
     async function verifyEmailOTP() {
-      const email = document.getElementById('regEmail').value.trim();
+      const email = document.getElementById('regEmail').value.trim().toLowerCase();
       const token = document.getElementById('regOtpCode').value.trim();
       if (token.length < 6) {
-        alert('మీ ఈమెయిల్‌కు వచ్చిన 6 అంకెల OTP ఎంటర్ చేయండి.');
-        return;
+        alert('మీ ఈమెయిల్‌కు వచ్చిన 6 అంకెల OTP ఎంటర్ చేయండి.'); return;
       }
       const btn = document.getElementById('verifyOtpBtn');
-      btn.disabled = true;
-      btn.textContent = 'చెక్ చేస్తోంది...';
+      btn.disabled = true; btn.textContent = 'చెక్ చేస్తోంది...';
 
-      const { data, error } = await db.auth.verifyOtp({
+      const { error } = await db.auth.verifyOtp({
         email: email,
         token: token,
         type: 'email'
       });
 
-      btn.disabled = false;
-      btn.textContent = 'వెరిఫై ✓';
+      btn.disabled = false; btn.textContent = 'వెరిఫై ✓';
 
       if (error) {
-        alert('తప్పు OTP లేదా సమయం ముగిసింది! దయచేసి మళ్లీ ప్రయత్నించండి.');
-        return;
+        alert('తప్పు OTP లేదా సమయం ముగిసింది! దయచేసి మళ్లీ ప్రయత్నించండి.'); return;
       }
 
       isEmailVerified = true;
@@ -503,7 +632,6 @@
       document.getElementById('sendOtpBtn').style.display = 'none';
     }
 
-    // 3. Register Reporter with Custom Password & Generate Identify ID
     async function registerReporter() {
       const type = document.getElementById('regType').value;
       const paperName = document.getElementById('regPaperName').value.trim();
@@ -516,21 +644,11 @@
       const mandal = document.getElementById('regMandal').value;
       const village = document.getElementById('regVillage').value;
 
-      if (!name || phone.length < 10) {
-        alert('పూర్తి పేరు మరియు 10 అంకెల మొబైల్ నంబర్ ఎంటర్ చేయండి.'); return;
-      }
-      if (type === 'paper' && !paperName) {
-        alert('న్యూస్ పేపర్ పేరు రాయండి.'); return;
-      }
-      if (!isEmailVerified) {
-        alert('దయచేసి ముందుగా మీ ఈమెయిల్ ఐడికి OTP పంపి వెరిఫై చేయండి.'); return;
-      }
-      if (customPass.length < 4) {
-        alert('దయచేసి కనీసం 4 అక్షరాలు లేదా అంకెల పాస్‌వర్డ్ పెట్టుకోండి.'); return;
-      }
-      if (customPass !== confirmPass) {
-        alert('రెండు పాస్‌వర్డ్‌లు ఒకేలా లేవు! దయచేసి సరిచూసుకోండి.'); return;
-      }
+      if (!name || phone.length < 10) { alert('పూర్తి పేరు మరియు 10 అంకెల మొబైల్ నంబర్ ఎంటర్ చేయండి.'); return; }
+      if (type === 'paper' && !paperName) { alert('న్యూస్ పేపర్ పేరు రాయండి.'); return; }
+      if (!isEmailVerified) { alert('దయచేసి ముందుగా మీ ఈమెయిల్ ఐడికి OTP పంపి వెరిఫై చేయండి.'); return; }
+      if (customPass.length < 4) { alert('దయచేసి కనీసం 4 అక్షరాలు లేదా అంకెల పాస్‌వర్డ్ పెట్టుకోండి.'); return; }
+      if (customPass !== confirmPass) { alert('రెండు పాస్‌వర్డ్‌లు ఒకేలా లేవు!'); return; }
 
       const btn = document.getElementById('regSubmitBtn');
       btn.disabled = true; btn.textContent = 'మీ Identify ID తయారవుతోంది...';
@@ -554,9 +672,7 @@
       }]);
 
       btn.disabled = false; btn.textContent = 'రిజిస్టర్ చేసి నా Identify ID పొందండి ✓';
-      if (error) {
-        alert('రిజిస్ట్రేషన్ లోపం: ' + error.message); return;
-      }
+      if (error) { alert('రిజిస్ట్రేషన్ లోపం: ' + error.message); return; }
 
       document.getElementById('regCredResult').innerHTML = `
         <div class="cred-box">
@@ -574,13 +690,10 @@
       loginReporter();
     }
 
-    // 4. Login with Mobile Number OR Reporter Identify ID
     async function loginReporter() {
       const rawInput = document.getElementById('loginIdentifier').value.trim();
       const pass = document.getElementById('loginRepPass').value.trim();
-      if (!rawInput || !pass) {
-        alert('మొబైల్ నంబర్ లేదా రిపోర్టర్ ID మరియు పాస్‌వర్డ్ ఎంటర్ చేయండి.'); return;
-      }
+      if (!rawInput || !pass) { alert('మొబైల్ నంబర్ లేదా రిపోర్టర్ ID మరియు పాస్‌వర్డ్ ఎంటర్ చేయండి.'); return; }
 
       const btn = document.getElementById('loginBtn');
       btn.disabled = true; btn.textContent = 'ఓపెన్ అవుతోంది...';
@@ -596,9 +709,7 @@
 
       btn.disabled = false; btn.textContent = 'లాగిన్ అవ్వండి ➔';
 
-      if (error || !data) {
-        alert('తప్పు మొబైల్ నంబర్ / ID లేదా పాస్‌వర్డ్! దయచేసి సరిచూసుకోండి.'); return;
-      }
+      if (error || !data) { alert('తప్పు మొబైల్ నంబర్ / ID లేదా పాస్‌వర్డ్! దయచేసి సరిచూసుకోండి.'); return; }
 
       currentReporter = data;
       localStorage.setItem('lg_reporter_session', JSON.stringify(data));
@@ -623,7 +734,6 @@
       badge.className = isPaper ? 'rep-badge paper' : 'rep-badge';
 
       document.getElementById('dashName').textContent = currentReporter.name;
-      // Display Identify Number clearly on top
       document.getElementById('dashIdText').textContent = `🆔 Identify Number: ${currentReporter.reporter_code}`;
       document.getElementById('dashLocText').textContent = `📍 ${currentReporter.village}, ${currentReporter.mandal}, ${currentReporter.district} • 📞 ${currentReporter.phone}`;
 
