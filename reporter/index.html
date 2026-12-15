@@ -55,11 +55,26 @@
       width: 100%; padding: 10px 12px; border-radius: 9px; border: 1.5px solid var(--border);
       background: #f8fafc; font-family: inherit; font-size: 14px; font-weight: 600; color: var(--text); outline: none;
     }
+    .otp-row { display: flex; gap: 8px; }
+    .btn-otp {
+      background: #0f172a; color: #fff; border: none; padding: 0 14px;
+      border-radius: 9px; font-family: inherit; font-size: 12.5px; font-weight: 800; white-space: nowrap; cursor: pointer;
+    }
+    .btn-otp:disabled { opacity: 0.6; }
     .btn-primary {
       width: 100%; background: var(--primary); color: #fff; border: none;
       padding: 12px; border-radius: 10px; font-family: inherit; font-size: 14.5px; font-weight: 800; cursor: pointer;
     }
     .btn-primary:disabled { opacity: 0.6; }
+
+    .otp-verify-box {
+      background: #eff6ff; border: 1.5px solid #93c5fd; border-radius: 10px;
+      padding: 11px; margin-bottom: 12px; display: none;
+    }
+    .verified-tag {
+      background: #dcfce7; color: #166534; font-size: 12px; font-weight: 800;
+      padding: 6px 10px; border-radius: 8px; margin-bottom: 10px; display: none;
+    }
 
     .profile-hero {
       background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
@@ -70,6 +85,10 @@
       font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 6px; margin-bottom: 5px;
     }
     .rep-badge.paper { background: #38bdf8; color: #0f172a; }
+    .id-highlight-box {
+      display: inline-block; background: rgba(251, 191, 36, 0.16); border: 1px solid #fbbf24;
+      color: #fbbf24; font-size: 13px; font-weight: 800; padding: 4px 10px; border-radius: 7px; margin-top: 4px;
+    }
     .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
     .stat-box { background: rgba(255,255,255,0.1); border-radius: 9px; padding: 9px; text-align: center; }
     .stat-val { font-size: 18px; font-weight: 800; color: #4ade80; }
@@ -104,7 +123,7 @@
       <div class="rep-logo">L &amp; G</div>
       <div>
         <div style="font-weight:800;font-size:15px;">రిపోర్టర్స్ పోర్టల్</div>
-        <div style="font-size:11px;color:#cbd5e1;">Reporter Folder • algmediahub.com/reporter</div>
+        <div style="font-size:11px;color:#cbd5e1;">Reporter Portal • algmediahub.com</div>
       </div>
     </div>
     <a href="/" class="home-link">🏠 మెయిన్ న్యూస్</a>
@@ -114,26 +133,26 @@
 
     <!-- AUTH CARD -->
     <div id="repAuthView" class="card">
-      <div class="card-title">✍️ L &amp; G రిపోర్టర్ లాగిన్ &amp; రిజిస్ట్రేషన్</div>
+      <div class="card-title">✍️ L &amp; G రిపోర్టర్ లాగిన్ &amp; Email OTP రిజిస్ట్రేషన్</div>
       <div class="sub-tabs">
         <button class="sub-tab active" id="tabLoginBtn" onclick="switchRepAuth('login')">రిపోర్టర్ లాగిన్</button>
         <button class="sub-tab" id="tabRegBtn" onclick="switchRepAuth('register')">కొత్త రిపోర్టర్ రిజిస్టర్</button>
       </div>
 
-      <!-- Login Form -->
+      <!-- Login Form (Mobile Number OR Reporter ID) -->
       <div id="repLoginForm">
         <div class="field">
-          <label>రిపోర్టర్ ID నంబర్ (ఉదా: LG-REP-1001 లేదా LG-PPR-2001)</label>
-          <input type="text" id="loginRepId" placeholder="మీ ID నంబర్ ఎంటర్ చేయండి" style="text-transform:uppercase;" />
+          <label>మొబైల్ నంబర్ (Mobile) లేదా రిపోర్టర్ ID (ఉదా: LG-REP-1001)</label>
+          <input type="text" id="loginIdentifier" placeholder="మీ మొబైల్ నంబర్ లేదా ID నంబర్ ఎంటర్ చేయండి" />
         </div>
         <div class="field">
-          <label>పాస్‌వర్డ్ (Password)</label>
-          <input type="password" id="loginRepPass" placeholder="మీ పాస్‌వర్డ్ ఎంటర్ చేయండి" />
+          <label>మీ పాస్‌వర్డ్ (Password)</label>
+          <input type="password" id="loginRepPass" placeholder="మీరు పెట్టుకున్న పాస్‌వర్డ్ ఎంటర్ చేయండి" />
         </div>
-        <button class="btn-primary" onclick="loginReporter()">లాగిన్ అవ్వండి ➔</button>
+        <button class="btn-primary" id="loginBtn" onclick="loginReporter()">లాగిన్ అవ్వండి ➔</button>
       </div>
 
-      <!-- Register Form -->
+      <!-- Register Form with Real Email OTP & Custom Password -->
       <div id="repRegisterForm" style="display:none;">
         <div class="field">
           <label>రిపోర్టర్ రకం ఎంచుకోండి</label>
@@ -154,6 +173,38 @@
           <label>మొబైల్ నంబర్ (Mobile Number)</label>
           <input type="tel" id="regPhone" placeholder="10 అంకెల మొబైల్ నంబర్" maxlength="10" />
         </div>
+
+        <!-- Email + Send OTP -->
+        <div class="field">
+          <label>ఈమెయిల్ ఐడి (Email ID - OTP వెరిఫికేషన్ కోసం)</label>
+          <div class="otp-row">
+            <input type="email" id="regEmail" placeholder="example@gmail.com" />
+            <button type="button" class="btn-otp" id="sendOtpBtn" onclick="sendEmailOTP()">OTP పంపండి</button>
+          </div>
+        </div>
+
+        <!-- OTP Verification Box -->
+        <div class="otp-verify-box" id="otpVerifyBox">
+          <label style="display:block;font-size:12px;font-weight:800;color:#1e40af;margin-bottom:4px;">మీ ఈమెయిల్‌కు వచ్చిన 6 అంకెల OTP ఎంటర్ చేయండి:</label>
+          <div class="otp-row">
+            <input type="text" id="regOtpCode" placeholder="6 అంకెల OTP కోడ్" maxlength="6" />
+            <button type="button" class="btn-otp" style="background:#16a34a;" id="verifyOtpBtn" onclick="verifyEmailOTP()">వెరిఫై ✓</button>
+          </div>
+        </div>
+        <div class="verified-tag" id="emailVerifiedTag">✅ ఈమెయిల్ OTP వెరిఫికేషన్ పూర్తయింది!</div>
+
+        <!-- Custom Password -->
+        <div class="grid-2">
+          <div class="field">
+            <label>మీకు నచ్చిన పాస్‌వర్డ్ పెట్టుకోండి</label>
+            <input type="password" id="regCustomPass" placeholder="కనీసం 6 అక్షరాలు/అంకెలు" />
+          </div>
+          <div class="field">
+            <label>పాస్‌వర్డ్ నిర్ధారించండి</label>
+            <input type="password" id="regConfirmPass" placeholder="మళ్లీ అదే పాస్‌వర్డ్" />
+          </div>
+        </div>
+
         <div class="grid-2">
           <div class="field">
             <label>జిల్లా (District)</label>
@@ -172,7 +223,7 @@
             <select id="regVillage"></select>
           </div>
         </div>
-        <button class="btn-primary" id="regSubmitBtn" onclick="registerReporter()">రిజిస్టర్ చేసి ID &amp; పాస్‌వర్డ్ పొందండి ✓</button>
+        <button class="btn-primary" id="regSubmitBtn" onclick="registerReporter()">రిజిస్టర్ చేసి నా Identify ID పొందండి ✓</button>
         <div id="regCredResult"></div>
       </div>
     </div>
@@ -184,8 +235,8 @@
           <div>
             <span class="rep-badge" id="dashBadge">L &amp; G రిపోర్టర్</span>
             <h2 id="dashName" style="font-size:18px;font-weight:800;"></h2>
-            <div id="dashIdText" style="font-size:12.5px;color:#fbbf24;font-weight:700;"></div>
-            <div id="dashLocText" style="font-size:11.5px;color:#cbd5e1;margin-top:2px;"></div>
+            <div class="id-highlight-box" id="dashIdText">🆔 ID: LG-REP-0000</div>
+            <div id="dashLocText" style="font-size:11.5px;color:#cbd5e1;margin-top:5px;"></div>
           </div>
           <button onclick="logoutReporter()" style="background:#ef4444;color:#fff;border:none;padding:6px 11px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer;">లాగౌట్</button>
         </div>
@@ -331,6 +382,8 @@
 
     let currentReporter = JSON.parse(localStorage.getItem('lg_reporter_session') || 'null');
     let selectedPhotoFile = null;
+    let isEmailVerified = false;
+    let verifiedEmailAddress = '';
 
     function timeAgo(dateString) {
       if (!dateString) return 'ఇప్పుడే';
@@ -388,56 +441,164 @@
       document.getElementById('paperNameWrap').style.display = document.getElementById('regType').value === 'paper' ? 'block' : 'none';
     }
 
+    // 1. Send Real Email OTP via Supabase Auth
+    async function sendEmailOTP() {
+      const email = document.getElementById('regEmail').value.trim();
+      if (!email || !email.includes('@')) {
+        alert('దయచేసి సరైన ఈమెయిల్ ఐడి (Email ID) ఎంటర్ చేయండి.');
+        return;
+      }
+      const btn = document.getElementById('sendOtpBtn');
+      btn.disabled = true;
+      btn.textContent = 'పంపుతోంది...';
+
+      const { error } = await db.auth.signInWithOtp({
+        email: email,
+        options: { shouldCreateUser: true }
+      });
+
+      btn.disabled = false;
+      btn.textContent = 'మళ్లీ పంపండి';
+
+      if (error) {
+        alert('OTP పంపడంలో లోపం: ' + error.message);
+        return;
+      }
+
+      document.getElementById('otpVerifyBox').style.display = 'block';
+      alert('✅ మీ ఈమెయిల్ (' + email + ') కు 6 అంకెల OTP పంపబడింది. మీ Gmail/Inbox (లేదా Spam) చెక్ చేసి OTP ఎంటర్ చేయండి.');
+    }
+
+    // 2. Verify Email OTP
+    async function verifyEmailOTP() {
+      const email = document.getElementById('regEmail').value.trim();
+      const token = document.getElementById('regOtpCode').value.trim();
+      if (token.length < 6) {
+        alert('మీ ఈమెయిల్‌కు వచ్చిన 6 అంకెల OTP ఎంటర్ చేయండి.');
+        return;
+      }
+      const btn = document.getElementById('verifyOtpBtn');
+      btn.disabled = true;
+      btn.textContent = 'చెక్ చేస్తోంది...';
+
+      const { data, error } = await db.auth.verifyOtp({
+        email: email,
+        token: token,
+        type: 'email'
+      });
+
+      btn.disabled = false;
+      btn.textContent = 'వెరిఫై ✓';
+
+      if (error) {
+        alert('తప్పు OTP లేదా సమయం ముగిసింది! దయచేసి మళ్లీ ప్రయత్నించండి.');
+        return;
+      }
+
+      isEmailVerified = true;
+      verifiedEmailAddress = email;
+      document.getElementById('otpVerifyBox').style.display = 'none';
+      document.getElementById('emailVerifiedTag').style.display = 'block';
+      document.getElementById('regEmail').readOnly = true;
+      document.getElementById('sendOtpBtn').style.display = 'none';
+    }
+
+    // 3. Register Reporter with Custom Password & Generate Identify ID
     async function registerReporter() {
       const type = document.getElementById('regType').value;
       const paperName = document.getElementById('regPaperName').value.trim();
       const name = document.getElementById('regName').value.trim();
       const phone = document.getElementById('regPhone').value.trim();
+      const customPass = document.getElementById('regCustomPass').value.trim();
+      const confirmPass = document.getElementById('regConfirmPass').value.trim();
       const district = document.getElementById('regDistrict').value;
       const constituency = document.getElementById('regConstituency').value;
       const mandal = document.getElementById('regMandal').value;
       const village = document.getElementById('regVillage').value;
 
-      if (!name || phone.length < 10) { alert('పూర్తి పేరు మరియు 10 అంకెల మొబైల్ నంబర్ ఎంటర్ చేయండి.'); return; }
-      if (type === 'paper' && !paperName) { alert('న్యూస్ పేపర్ పేరు రాయండి.'); return; }
+      if (!name || phone.length < 10) {
+        alert('పూర్తి పేరు మరియు 10 అంకెల మొబైల్ నంబర్ ఎంటర్ చేయండి.'); return;
+      }
+      if (type === 'paper' && !paperName) {
+        alert('న్యూస్ పేపర్ పేరు రాయండి.'); return;
+      }
+      if (!isEmailVerified) {
+        alert('దయచేసి ముందుగా మీ ఈమెయిల్ ఐడికి OTP పంపి వెరిఫై చేయండి.'); return;
+      }
+      if (customPass.length < 4) {
+        alert('దయచేసి కనీసం 4 అక్షరాలు లేదా అంకెల పాస్‌వర్డ్ పెట్టుకోండి.'); return;
+      }
+      if (customPass !== confirmPass) {
+        alert('రెండు పాస్‌వర్డ్‌లు ఒకేలా లేవు! దయచేసి సరిచూసుకోండి.'); return;
+      }
 
       const btn = document.getElementById('regSubmitBtn');
-      btn.disabled = true; btn.textContent = 'ID తయారవుతోంది...';
+      btn.disabled = true; btn.textContent = 'మీ Identify ID తయారవుతోంది...';
 
       const randNum = Math.floor(1000 + Math.random() * 9000);
       const repCode = type === 'paper' ? `LG-PPR-${randNum}` : `LG-REP-${randNum}`;
-      const password = `LG${Math.floor(1000 + Math.random() * 9000)}`;
 
       const { error } = await db.from('reporters').insert([{
-        reporter_code: repCode, password, name, phone, reporter_type: type,
-        paper_name: paperName, district, constituency, mandal, village, points: 0
+        reporter_code: repCode,
+        password: customPass,
+        name: name,
+        phone: phone,
+        email: verifiedEmailAddress,
+        reporter_type: type,
+        paper_name: paperName,
+        district: district,
+        constituency: constituency,
+        mandal: mandal,
+        village: village,
+        points: 0
       }]);
 
-      btn.disabled = false; btn.textContent = 'రిజిస్టర్ చేసి ID & పాస్‌వర్డ్ పొందండి ✓';
-      if (error) { alert('రిజిస్ట్రేషన్ లోపం: ' + error.message); return; }
+      btn.disabled = false; btn.textContent = 'రిజిస్టర్ చేసి నా Identify ID పొందండి ✓';
+      if (error) {
+        alert('రిజిస్ట్రేషన్ లోపం: ' + error.message); return;
+      }
 
       document.getElementById('regCredResult').innerHTML = `
         <div class="cred-box">
-          <strong>🎉 మీ రిపోర్టర్ అకౌంట్ సిద్ధమైంది! స్క్రీన్‌షాట్ తీసుకోండి:</strong><br/>
-          • <b>రిపోర్టర్ ID:</b> <span style="font-size:15px;color:#b91c1c;">${repCode}</span><br/>
-          • <b>పాస్‌వర్డ్:</b> <span style="font-size:15px;color:#b91c1c;">${password}</span><br/>
-          <button class="btn-primary" style="margin-top:8px;background:#065f46;" onclick="autoFillAndLogin('${repCode}','${password}')">ఇప్పుడే లాగిన్ అవ్వండి ➔</button>
+          <strong>🎉 రిజిస్ట్రేషన్ విజయవంతమైంది!</strong><br/>
+          • <b>మీ Identify ID నంబర్:</b> <span style="font-size:16px;color:#b91c1c;">${repCode}</span><br/>
+          • <b>మొబైల్ నంబర్:</b> ${phone}<br/>
+          • మీరు మీ <b>మొబైల్ నంబర్</b> లేదా <b>Identify ID</b> రెండింటిలో ఏది కొట్టినా లాగిన్ అవ్వవచ్చు.<br/>
+          <button class="btn-primary" style="margin-top:8px;background:#065f46;" onclick="autoFillAndLogin('${phone}','${customPass}')">ఇప్పుడే నా అకౌంట్ ఓపెన్ చేయండి ➔</button>
         </div>`;
     }
 
-    function autoFillAndLogin(id, pass) {
-      document.getElementById('loginRepId').value = id;
+    function autoFillAndLogin(identifier, pass) {
+      document.getElementById('loginIdentifier').value = identifier;
       document.getElementById('loginRepPass').value = pass;
       loginReporter();
     }
 
+    // 4. Login with Mobile Number OR Reporter Identify ID
     async function loginReporter() {
-      const repId = document.getElementById('loginRepId').value.trim().toUpperCase();
+      const rawInput = document.getElementById('loginIdentifier').value.trim();
       const pass = document.getElementById('loginRepPass').value.trim();
-      if (!repId || !pass) { alert('రిపోర్టర్ ID మరియు పాస్‌వర్డ్ ఎంటర్ చేయండి.'); return; }
+      if (!rawInput || !pass) {
+        alert('మొబైల్ నంబర్ లేదా రిపోర్టర్ ID మరియు పాస్‌వర్డ్ ఎంటర్ చేయండి.'); return;
+      }
 
-      const { data, error } = await db.from('reporters').select('*').eq('reporter_code', repId).eq('password', pass).single();
-      if (error || !data) { alert('తప్పు రిపోర్టర్ ID లేదా పాస్‌వర్డ్!'); return; }
+      const btn = document.getElementById('loginBtn');
+      btn.disabled = true; btn.textContent = 'ఓపెన్ అవుతోంది...';
+
+      const upperId = rawInput.toUpperCase();
+      const { data, error } = await db
+        .from('reporters')
+        .select('*')
+        .or(`phone.eq.${rawInput},reporter_code.eq.${upperId}`)
+        .eq('password', pass)
+        .limit(1)
+        .single();
+
+      btn.disabled = false; btn.textContent = 'లాగిన్ అవ్వండి ➔';
+
+      if (error || !data) {
+        alert('తప్పు మొబైల్ నంబర్ / ID లేదా పాస్‌వర్డ్! దయచేసి సరిచూసుకోండి.'); return;
+      }
 
       currentReporter = data;
       localStorage.setItem('lg_reporter_session', JSON.stringify(data));
@@ -462,8 +623,9 @@
       badge.className = isPaper ? 'rep-badge paper' : 'rep-badge';
 
       document.getElementById('dashName').textContent = currentReporter.name;
-      document.getElementById('dashIdText').textContent = `ID: ${currentReporter.reporter_code}`;
-      document.getElementById('dashLocText').textContent = `📍 ${currentReporter.village}, ${currentReporter.mandal}, ${currentReporter.district}`;
+      // Display Identify Number clearly on top
+      document.getElementById('dashIdText').textContent = `🆔 Identify Number: ${currentReporter.reporter_code}`;
+      document.getElementById('dashLocText').textContent = `📍 ${currentReporter.village}, ${currentReporter.mandal}, ${currentReporter.district} • 📞 ${currentReporter.phone}`;
 
       if (isPaper) {
         document.getElementById('postFormHeading').textContent = '📰 పేపర్ కటింగ్ & వార్త అప్‌లోడ్ చేయండి';
