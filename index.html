@@ -5,28 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>L &amp; G News — Local &amp; Global News | ఎల్ అండ్ జి న్యూస్ | algmediahub.com</title>
   <meta name="description" content="L &amp; G News (ఎల్ అండ్ జి న్యూస్ - Local &amp; Global) - తెలంగాణ 33 జిల్లాలు, 119 నియోజకవర్గాలు, మండలాలు, గ్రామాల తాజా వార్తలు మరియు పేపర్ కటింగ్స్." />
-  <meta name="keywords" content="L &amp; G News, L and G News, LNG News, ఎల్ అండ్ జి న్యూస్, Telangana Local News, algmediahub, Village News Telangana" />
+  <meta name="keywords" content="L &amp; G News, L and G News, LNG News, ఎల్ అండ్ జి న్యూస్, Telangana Local News, algmediahub" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://algmediahub.com/" />
   <meta name="theme-color" content="#b91c1c" />
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="https://placehold.co/192x192/b91c1c/ffffff.png?text=L%26G" />
 
-  <!-- Open Graph / Social SEO -->
-  <meta property="og:title" content="L &amp; G News — Local &amp; Global News | ఎల్ అండ్ జి న్యూస్" />
-  <meta property="og:description" content="తెలంగాణ 33 జిల్లాలు, నియోజకవర్గాలు, మండలాలు, గ్రామాల తాజా వార్తలు మీ L &amp; G న్యూస్ హబ్‌లో." />
-  <meta property="og:url" content="https://algmediahub.com/" />
-  <meta property="og:type" content="website" />
-
-  <!-- Google News / Organization Schema -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "NewsMediaOrganization",
     "name": "L & G News",
-    "alternateName": ["L and G News", "LNG News", "ఎల్ అండ్ జి న్యూస్", "L & G Media Hub"],
+    "alternateName": ["L and G News", "LNG News", "ఎల్ అండ్ జి న్యూస్"],
     "url": "https://algmediahub.com",
-    "logo": "https://placehold.co/512x512/b91c1c/ffffff.png?text=L%26G",
     "areaServed": "Telangana, India"
   }
   </script>
@@ -39,15 +31,11 @@
   <style>
     :root {
       --primary: #c81e1e;
-      --primary-dark: #9b1c1c;
-      --secondary: #0f172a;
-      --accent: #f59e0b;
       --bg: #f1f5f9;
       --card: #ffffff;
       --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
-      --green: #15803d;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
@@ -58,132 +46,66 @@
       line-height: 1.5;
     }
 
-    /* Header */
+    /* Header & Breaking News Scroller */
     .app-header {
       background: linear-gradient(135deg, #b91c1c 0%, #7f1d1d 100%);
-      color: #fff;
-      position: sticky;
-      top: 0;
-      z-index: 100;
+      color: #fff; position: sticky; top: 0; z-index: 100;
       box-shadow: 0 2px 10px rgba(0,0,0,0.18);
     }
-    .header-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 14px;
-    }
+    .header-top { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; }
     .brand { display: flex; align-items: center; gap: 10px; }
     .brand-logo {
-      background: #fff;
-      color: #b91c1c;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 800;
-      font-size: 18px;
-      padding: 5px 10px;
-      border-radius: 8px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      background: #fff; color: #b91c1c; font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800; font-size: 18px; padding: 5px 10px; border-radius: 8px;
     }
     .brand-text h1 { font-size: 17px; font-weight: 800; line-height: 1.15; }
     .brand-text span { font-size: 11px; opacity: 0.9; display: block; }
     .header-right { display: flex; align-items: center; gap: 8px; }
     .install-btn {
-      background: #fbbf24;
-      color: #0f172a;
-      border: none;
-      padding: 5px 10px;
-      border-radius: 16px;
-      font-size: 11px;
-      font-weight: 800;
-      cursor: pointer;
-      display: none;
+      background: #fbbf24; color: #0f172a; border: none; padding: 5px 10px;
+      border-radius: 16px; font-size: 11px; font-weight: 800; cursor: pointer; display: none;
     }
     .live-badge {
-      background: rgba(255,255,255,0.16);
-      border: 1px solid rgba(255,255,255,0.35);
-      padding: 4px 9px;
-      border-radius: 20px;
-      font-size: 11px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 5px;
+      background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.35);
+      padding: 4px 9px; border-radius: 20px; font-size: 11px; font-weight: 700;
+      display: flex; align-items: center; gap: 5px;
     }
-    .live-dot {
-      width: 7px; height: 7px; background: #4ade80; border-radius: 50%;
-      animation: pulse 1.4s infinite;
-    }
+    .live-dot { width: 7px; height: 7px; background: #4ade80; border-radius: 50%; animation: pulse 1.4s infinite; }
     @keyframes pulse { 0%,100%{opacity:1;transform:scale(1);} 50%{opacity:0.4;transform:scale(1.3);} }
 
-    /* Breaking Ticker */
     .ticker-bar {
-      background: #0f172a;
-      color: #fff;
-      display: flex;
-      align-items: center;
-      height: 34px;
-      overflow: hidden;
-      font-size: 13px;
+      background: #0f172a; color: #fff; display: flex; align-items: center;
+      height: 36px; overflow: hidden; font-size: 13.5px; border-top: 1px solid rgba(255,255,255,0.12);
     }
     .ticker-label {
-      background: #f59e0b;
-      color: #0f172a;
-      font-weight: 800;
-      padding: 0 10px;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      white-space: nowrap;
-      font-size: 12px;
-      z-index: 2;
+      background: #f59e0b; color: #0f172a; font-weight: 800; padding: 0 11px;
+      height: 100%; display: flex; align-items: center; white-space: nowrap; font-size: 12px; z-index: 2;
     }
     .ticker-wrap { flex: 1; overflow: hidden; white-space: nowrap; }
-    .ticker-move {
-      display: inline-block;
-      padding-left: 100%;
-      animation: marquee 30s linear infinite;
-    }
-    .ticker-move span { margin-right: 40px; }
+    .ticker-move { display: inline-block; padding-left: 100%; animation: marquee 28s linear infinite; }
+    .ticker-move span { margin-right: 45px; font-weight: 600; }
     @keyframes marquee { 0%{transform:translateX(0);} 100%{transform:translateX(-100%);} }
 
     .container { max-width: 720px; margin: 0 auto; padding: 12px; }
     .view-section { display: none; }
     .view-section.active { display: block; }
 
-    /* Location Filter Card */
     .card {
-      background: var(--card);
-      border-radius: 14px;
-      padding: 14px;
-      box-shadow: 0 2px 8px rgba(15,23,42,0.06);
-      border: 1px solid var(--border);
-      margin-bottom: 12px;
+      background: var(--card); border-radius: 14px; padding: 14px;
+      box-shadow: 0 2px 8px rgba(15,23,42,0.06); border: 1px solid var(--border); margin-bottom: 12px;
     }
-    .card-header {
-      display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;
-    }
+    .card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
     .card-title { font-size: 14px; font-weight: 800; color: var(--primary); }
     .reset-btn {
-      background: #fee2e2; color: #b91c1c; border: none;
-      padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer;
+      background: #fee2e2; color: #b91c1c; border: none; padding: 4px 10px;
+      border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer;
     }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .field { margin-bottom: 9px; }
     .field label { display: block; font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 3px; }
     .field select, .field input, .field textarea {
-      width: 100%;
-      padding: 9px 11px;
-      border-radius: 8px;
-      border: 1.5px solid var(--border);
-      background: #f8fafc;
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--text);
-      outline: none;
-    }
-    .field select:focus, .field input:focus, .field textarea:focus {
-      border-color: var(--primary); background: #fff;
+      width: 100%; padding: 9px 11px; border-radius: 8px; border: 1.5px solid var(--border);
+      background: #f8fafc; font-family: inherit; font-size: 13.5px; font-weight: 600; color: var(--text); outline: none;
     }
     .active-banner {
       background: #fef2f2; border: 1px dashed #fca5a5; border-radius: 8px;
@@ -191,22 +113,14 @@
       display: flex; align-items: center; justify-content: space-between;
     }
 
-    /* Tabs */
-    .tabs-scroll {
-      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 10px; scrollbar-width: none;
-    }
+    .tabs-scroll { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 10px; scrollbar-width: none; }
     .tabs-scroll::-webkit-scrollbar { display: none; }
     .tab-btn {
       background: #fff; border: 1px solid var(--border); color: var(--text);
-      padding: 7px 14px; border-radius: 20px; font-size: 13px; font-weight: 700;
-      white-space: nowrap; cursor: pointer;
+      padding: 7px 14px; border-radius: 20px; font-size: 13px; font-weight: 700; white-space: nowrap; cursor: pointer;
     }
-    .tab-btn.active {
-      background: var(--primary); color: #fff; border-color: var(--primary);
-      box-shadow: 0 2px 6px rgba(200,30,30,0.28);
-    }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    /* News Cards */
     .news-list { display: flex; flex-direction: column; gap: 14px; }
     .news-card {
       background: var(--card); border-radius: 14px; overflow: hidden;
@@ -216,14 +130,12 @@
     .news-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .news-img-wrap.paper-cutting img { object-fit: contain; background: #1e293b; }
     .news-loc-tag {
-      position: absolute; bottom: 10px; left: 10px;
-      background: rgba(15,23,42,0.88); color: #fff;
-      font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 6px;
+      position: absolute; bottom: 10px; left: 10px; background: rgba(15,23,42,0.88);
+      color: #fff; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 6px;
     }
     .news-cat-tag {
-      position: absolute; top: 10px; right: 10px;
-      background: var(--primary); color: #fff;
-      font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 6px;
+      position: absolute; top: 10px; right: 10px; background: var(--primary);
+      color: #fff; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 6px;
     }
     .news-cat-tag.paper { background: #1d4ed8; }
     .news-body { padding: 13px 14px; }
@@ -245,62 +157,17 @@
       padding: 6px 12px; border-radius: 7px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
     .btn-wa {
-      background: #16a34a; color: #fff; border: none;
-      padding: 6px 12px; border-radius: 7px; font-size: 12px; font-weight: 700;
-      text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
+      background: #16a34a; color: #fff; border: none; padding: 6px 12px; border-radius: 7px;
+      font-size: 12px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
     }
     .btn-primary {
       width: 100%; background: var(--primary); color: #fff; border: none;
       padding: 11px; border-radius: 9px; font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer;
     }
-    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
 
-    /* Reporter Portal & Profile */
-    .sub-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
-    .sub-tab {
-      padding: 9px; border-radius: 8px; border: 1.5px solid var(--border);
-      background: #fff; font-family: inherit; font-weight: 800; font-size: 13px; cursor: pointer;
-    }
-    .sub-tab.active { background: #0f172a; color: #fff; border-color: #0f172a; }
-
-    .profile-hero {
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-      color: #fff; border-radius: 14px; padding: 15px; margin-bottom: 14px;
-    }
-    .profile-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-    .rep-badge {
-      display: inline-block; background: #fbbf24; color: #0f172a;
-      font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 6px; margin-bottom: 5px;
-    }
-    .rep-badge.paper { background: #38bdf8; color: #0f172a; }
-    .stats-row {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px;
-    }
-    .stat-box {
-      background: rgba(255,255,255,0.09); border-radius: 9px; padding: 8px; text-align: center;
-    }
-    .stat-val { font-size: 17px; font-weight: 800; color: #4ade80; }
-    .stat-lbl { font-size: 11px; color: #cbd5e1; }
-
-    /* Easy Photo Upload Box */
-    .photo-drop {
-      border: 2px dashed #94a3b8; border-radius: 12px; padding: 16px;
-      text-align: center; background: #f8fafc; cursor: pointer; margin-bottom: 10px;
-    }
-    .photo-drop img {
-      max-height: 190px; max-width: 100%; border-radius: 8px; margin-top: 8px; display: none;
-    }
-
-    .status-pill {
-      font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 6px; display: inline-block;
-    }
-    .status-pending { background: #fef3c7; color: #92400e; }
-    .status-approved { background: #dcfce7; color: #166534; }
-    .status-rejected { background: #fee2e2; color: #991b1b; }
-
-    .cred-box {
-      background: #ecfdf5; border: 1.5px solid #34d399; border-radius: 10px;
-      padding: 12px; margin-top: 10px; font-size: 13px; color: #065f46;
+    /* Admin Breaking Box */
+    .breaking-admin-card {
+      background: #fffbeb; border: 1.5px solid #f59e0b; border-radius: 14px; padding: 14px; margin-bottom: 14px;
     }
 
     /* Modal */
@@ -329,7 +196,7 @@
     .nav-item {
       border: none; background: none; display: flex; flex-direction: column;
       align-items: center; justify-content: center; font-family: inherit;
-      font-size: 11px; font-weight: 700; color: var(--muted); cursor: pointer; gap: 2px;
+      font-size: 11px; font-weight: 700; color: var(--muted); cursor: pointer; gap: 2px; text-decoration: none;
     }
     .nav-item.active { color: var(--primary); }
     .nav-icon { font-size: 18px; }
@@ -337,7 +204,6 @@
 </head>
 <body>
 
-  <!-- Header -->
   <header class="app-header">
     <div class="header-top">
       <div class="brand">
@@ -352,12 +218,12 @@
         <div class="live-badge"><span class="live-dot"></span> LIVE</div>
       </div>
     </div>
+    <!-- Separate Breaking News Scroller -->
     <div class="ticker-bar">
-      <div class="ticker-label">బ్రేకింగ్ న్యూస్</div>
+      <div class="ticker-label">🚨 బ్రేకింగ్ న్యూస్</div>
       <div class="ticker-wrap">
         <div class="ticker-move" id="breakingTicker">
-          <span>🔴 L &amp; G News — తెలంగాణలోని 33 జిల్లాలు, నియోజకవర్గాలు, మండలాలు మరియు గ్రామాల తాజా వార్తలు ఇప్పుడే చదవండి.</span>
-          <span>📰 మీ గ్రామ వార్తలు మరియు న్యూస్ పేపర్ కటింగ్స్ పోస్ట్ చేయడానికి కింద ఉన్న రిపోర్టర్స్ లాగిన్ ఉపయోగించండి.</span>
+          <span>🔴 L &amp; G News — తెలంగాణ 33 జిల్లాలు, నియోజకవర్గాలు, మండలాలు మరియు గ్రామాల తాజా వార్తలు.</span>
         </div>
       </div>
     </div>
@@ -365,7 +231,7 @@
 
   <main class="container">
 
-    <!-- ==================== 1. HOME NEWS FEED SECTION ==================== -->
+    <!-- ==================== 1. HOME NEWS FEED ==================== -->
     <section id="homeSection" class="view-section active">
       <div class="card">
         <div class="card-header">
@@ -381,7 +247,7 @@
             </select>
           </div>
           <div class="field">
-            <label>2. నియోజకవర్గం (Constituency)</label>
+            <label>2. నియోజకవర్గం</label>
             <select id="constituencySelect" onchange="onConstituencyChange()">
               <option value="">-- నియోజకవర్గం --</option>
             </select>
@@ -410,7 +276,6 @@
         </div>
       </div>
 
-      <!-- Category Tabs -->
       <div class="tabs-scroll">
         <button class="tab-btn active" onclick="setCategory('all', this)">అన్నీ (All)</button>
         <button class="tab-btn" onclick="setCategory('local', this)">నా గ్రామం / లోకల్</button>
@@ -419,161 +284,16 @@
         <button class="tab-btn" onclick="setCategory('global', this)">గ్లోబల్ &amp; గల్ఫ్</button>
       </div>
 
-      <!-- News Feed -->
       <div class="news-list" id="newsFeed">
         <div class="card" style="text-align:center;color:#64748b;">వార్తలు లోడ్ అవుతున్నాయి...</div>
       </div>
     </section>
 
-    <!-- ==================== 2. REPORTERS LOGIN & PORTAL SECTION ==================== -->
-    <section id="reporterSection" class="view-section">
-      <!-- Auth View (When logged out) -->
-      <div id="repAuthView" class="card">
-        <div class="card-header">
-          <div class="card-title">✍️ L &amp; G రిపోర్టర్స్ పోర్టల్</div>
-        </div>
-        <div class="sub-tabs">
-          <button class="sub-tab active" id="tabLoginBtn" onclick="switchRepAuth('login')">రిపోర్టర్ లాగిన్</button>
-          <button class="sub-tab" id="tabRegBtn" onclick="switchRepAuth('register')">కొత్త రిపోర్టర్ రిజిస్టర్</button>
-        </div>
-
-        <!-- Login Form -->
-        <div id="repLoginForm">
-          <div class="field">
-            <label>రిపోర్టర్ ID నంబర్ (ఉదా: LG-REP-1001 లేదా LG-PPR-2001)</label>
-            <input type="text" id="loginRepId" placeholder="మీ ID నంబర్ ఎంటర్ చేయండి" style="text-transform:uppercase;" />
-          </div>
-          <div class="field">
-            <label>పాస్‌వర్డ్ (Password)</label>
-            <input type="password" id="loginRepPass" placeholder="మీ పాస్‌వర్డ్ ఎంటర్ చేయండి" />
-          </div>
-          <button class="btn-primary" onclick="loginReporter()">లాగిన్ అవ్వండి ➔</button>
-        </div>
-
-        <!-- Register Form -->
-        <div id="repRegisterForm" style="display:none;">
-          <div class="field">
-            <label>రిపోర్టర్ రకం ఎంచుకోండి (Reporter Category)</label>
-            <select id="regType" onchange="togglePaperNameField()">
-              <option value="local">1. L &amp; G లోకల్ / సిటిజన్ రిపోర్టర్ (గ్రామ వార్తలు &amp; ఫోటోలు)</option>
-              <option value="paper">2. ప్రింట్ / న్యూస్ పేపర్ రిపోర్టర్ (పేపర్ కటింగ్స్ విభాగం)</option>
-            </select>
-          </div>
-          <div class="field" id="paperNameWrap" style="display:none;">
-            <label>మీరు పనిచేసే న్యూస్ పేపర్ పేరు (ఉదా: ఈనాడు, సాక్షి, ఆంధ్రజ్యోతి, నమస్తే తెలంగాణ)</label>
-            <input type="text" id="regPaperName" placeholder="న్యూస్ పేపర్ పేరు రాయండి" />
-          </div>
-          <div class="field">
-            <label>పూర్తి పేరు (Full Name)</label>
-            <input type="text" id="regName" placeholder="మీ పూర్తి పేరు" />
-          </div>
-          <div class="field">
-            <label>మొబైల్ నంబర్ (Mobile Number)</label>
-            <input type="tel" id="regPhone" placeholder="10 అంకెల మొబైల్ నంబర్" maxlength="10" />
-          </div>
-          <div class="grid-2">
-            <div class="field">
-              <label>జిల్లా (District)</label>
-              <select id="regDistrict" onchange="populateRegConstituency()"></select>
-            </div>
-            <div class="field">
-              <label>నియోజకవర్గం</label>
-              <select id="regConstituency" onchange="populateRegMandal()"></select>
-            </div>
-            <div class="field">
-              <label>మండలం</label>
-              <select id="regMandal" onchange="populateRegVillage()"></select>
-            </div>
-            <div class="field">
-              <label>గ్రామం</label>
-              <select id="regVillage"></select>
-            </div>
-          </div>
-          <button class="btn-primary" id="regSubmitBtn" onclick="registerReporter()">రిజిస్టర్ చేసి ID &amp; పాస్‌వర్డ్ పొందండి ✓</button>
-          <div id="regCredResult"></div>
-        </div>
-      </div>
-
-      <!-- Logged-in Reporter Dashboard -->
-      <div id="repDashView" style="display:none;">
-        <div class="profile-hero">
-          <div class="profile-top">
-            <div>
-              <span class="rep-badge" id="dashBadge">L &amp; G రిపోర్టర్</span>
-              <h2 id="dashName" style="font-size:18px;font-weight:800;"></h2>
-              <div id="dashIdText" style="font-size:12.5px;color:#fbbf24;font-weight:700;"></div>
-              <div id="dashLocText" style="font-size:11.5px;color:#cbd5e1;margin-top:2px;"></div>
-            </div>
-            <button onclick="logoutReporter()" style="background:#ef4444;color:#fff;border:none;padding:6px 11px;border-radius:7px;font-size:11.5px;font-weight:700;cursor:pointer;">లాగౌట్</button>
-          </div>
-          <div class="stats-row">
-            <div class="stat-box">
-              <div class="stat-val" id="dashPostsCount">0</div>
-              <div class="stat-lbl">పోస్టులు</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-val" id="dashViewsCount">0</div>
-              <div class="stat-lbl">మొత్తం వ్యూస్</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-val" id="dashPointsCount" style="color:#fbbf24;">0 ⭐</div>
-              <div class="stat-lbl">నా పాయింట్స్</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Easy Photo Upload + Matter Below -->
-        <div class="card">
-          <div class="card-header">
-            <div class="card-title" id="postFormHeading">📸 కొత్త వార్త &amp; ఫోటో పోస్ట్ చేయండి</div>
-          </div>
-
-          <div class="photo-drop" onclick="document.getElementById('postPhotoInput').click()">
-            <div style="font-size:28px;">🖼️</div>
-            <div id="photoDropLabel" style="font-weight:800;font-size:13.5px;color:#0f172a;">ఇక్కడ నొక్కి ఫోటో / పేపర్ కటింగ్ సెలెక్ట్ చేయండి</div>
-            <div style="font-size:11.5px;color:#64748b;">గ్యాలరీ లేదా కెమెరా నుండి నేరుగా అప్‌లోడ్ అవుతుంది</div>
-            <img id="photoPreview" alt="Preview" />
-          </div>
-          <input type="file" id="postPhotoInput" accept="image/*" style="display:none;" onchange="previewPostImage(event)" />
-
-          <div class="field" id="postCatWrap">
-            <label>వార్త విభాగం (Category)</label>
-            <select id="postCategory">
-              <option value="local">నా గ్రామం / లోకల్ వార్త</option>
-              <option value="state">తెలంగాణ &amp; జాతీయం</option>
-              <option value="global">గ్లోబల్ &amp; గల్ఫ్</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label>హెడ్‌లైన్ (Headline)</label>
-            <input type="text" id="postTitle" placeholder="వార్త ముఖ్య శీర్షిక రాయండి..." />
-          </div>
-
-          <div class="field">
-            <label>పూర్తి మ్యాటర్ (News Matter / పేపర్ కటింగ్ వివరాలు)</label>
-            <textarea id="postMatter" rows="4" placeholder="పూర్తి వార్త వివరాలను ఇక్కడ రాయండి..."></textarea>
-          </div>
-
-          <button class="btn-primary" id="submitPostBtn" onclick="submitReporterPost()">అప్రూవల్ కోసం సబ్మిట్ చేయండి 📤</button>
-        </div>
-
-        <!-- Reporter's Own Posts Status, Time, Views & Points -->
-        <div class="card">
-          <div class="card-header">
-            <div class="card-title">📋 నా పోస్టులు (అప్రూవల్ స్టేటస్, వ్యూస్ &amp; పాయింట్స్)</div>
-            <button class="reset-btn" onclick="loadReporterPosts()">రీఫ్రెష్</button>
-          </div>
-          <div id="myPostsList" class="news-list"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 3. ADMIN APPROVAL PANEL ==================== -->
+    <!-- ==================== 2. ADMIN PANEL (SEPARATE BREAKING & NEWS APPROVAL) ==================== -->
     <section id="adminSection" class="view-section">
       <div id="adminLoginCard" class="card">
         <div class="card-header">
-          <div class="card-title">🛡️ L &amp; G అడ్మిన్ అప్రూవల్ లాగిన్</div>
+          <div class="card-title">🛡️ L &amp; G అడ్మిన్ లాగిన్</div>
         </div>
         <div class="field">
           <label>అడ్మిన్ పాస్‌వర్డ్</label>
@@ -583,20 +303,48 @@
       </div>
 
       <div id="adminDashCard" style="display:none;">
-        <div class="card">
+
+        <!-- A. SEPARATE BREAKING NEWS APPROVAL & LIVE SCROLLER CONTROL -->
+        <div class="breaking-admin-card">
           <div class="card-header">
-            <div class="card-title">⏳ అప్రూవల్ కోసం వేచి ఉన్న వార్తలు (Pending)</div>
-            <button class="reset-btn" onclick="loadAdminPending()">రీఫ్రెష్</button>
+            <div class="card-title" style="color:#92400e;">🚨 1. బ్రేకింగ్ న్యూస్ అప్రూవల్ &amp; స్క్రోలర్ కంట్రోల్</div>
+            <button class="reset-btn" onclick="loadAdminAll()">రీఫ్రెష్</button>
           </div>
-          <div id="adminPendingList" class="news-list"></div>
+
+          <!-- Direct Breaking News Post by Admin -->
+          <div class="field">
+            <label>అడ్మిన్ నేరుగా బ్రేకింగ్ న్యూస్ స్క్రోలర్‌లో వేయడానికి:</label>
+            <div style="display:flex;gap:6px;">
+              <input type="text" id="adminDirectBreakingText" placeholder="బ్రేకింగ్ న్యూస్ లైన్ రాయండి..." />
+              <button onclick="addDirectBreakingNews()" style="background:#b91c1c;color:#fff;border:none;padding:0 14px;border-radius:8px;font-weight:800;white-space:nowrap;cursor:pointer;">+ వేయండి</button>
+            </div>
+          </div>
+
+          <!-- Pending Breaking News from Reporters -->
+          <div style="font-size:12.5px;font-weight:800;color:#b91c1c;margin:10px 0 6px;">⏳ అప్రూవల్ కోసం వచ్చిన బ్రేకింగ్ న్యూస్ (Pending Breaking):</div>
+          <div id="adminPendingBreakingList" class="news-list" style="margin-bottom:12px;"></div>
+
+          <!-- Currently Running in Scroller -->
+          <div style="font-size:12.5px;font-weight:800;color:#166534;margin:10px 0 6px;">✅ ప్రస్తుతం పైన స్క్రోలర్‌లో నడుస్తున్న బ్రేకింగ్ న్యూస్:</div>
+          <div id="adminLiveBreakingList"></div>
         </div>
 
+        <!-- B. REGULAR NEWS & PAPER CUTTINGS APPROVAL -->
         <div class="card">
           <div class="card-header">
-            <div class="card-title">🏆 టాప్ రిపోర్టర్లు &amp; పాయింట్స్ వివరాలు</div>
+            <div class="card-title">📰 2. సాధారణ వార్తలు &amp; పేపర్ కటింగ్స్ అప్రూవల్</div>
+          </div>
+          <div id="adminPendingNewsList" class="news-list"></div>
+        </div>
+
+        <!-- C. REPORTERS & POINTS -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🏆 రిపోర్టర్లు &amp; పాయింట్స్ వివరాలు</div>
           </div>
           <div id="adminReportersList"></div>
         </div>
+
       </div>
     </section>
 
@@ -617,7 +365,7 @@
     </div>
   </div>
 
-  <!-- Bottom Navigation -->
+  <!-- Bottom Navigation (Separate Reporter Folder Link) -->
   <nav class="bottom-nav">
     <button class="nav-item active" id="navHome" onclick="switchMainTab('home', this)">
       <span class="nav-icon">🏠</span>
@@ -627,10 +375,10 @@
       <span class="nav-icon">📰</span>
       <span>పేపర్ కటింగ్స్</span>
     </button>
-    <button class="nav-item" id="navReporter" onclick="switchMainTab('reporter', this)">
+    <a class="nav-item" href="/reporter/">
       <span class="nav-icon">✍️</span>
-      <span>రిపోర్టర్స్ లాగిన్</span>
-    </button>
+      <span>రిపోర్టర్ పోర్టల్</span>
+    </a>
     <button class="nav-item" id="navAdmin" onclick="switchMainTab('admin', this)">
       <span class="nav-icon">🛡️</span>
       <span>అడ్మిన్</span>
@@ -638,15 +386,11 @@
   </nav>
 
   <script>
-    // Supabase Connection
     const SUPABASE_URL = 'https://wyaldudstzybiezrfdii.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_SO_seLVHlImC8Fr_K5pTgA_jDz2IWmh';
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-    // Admin Secret Password
     const ADMIN_SECRET = 'LGADMIN2026';
 
-    // Telangana 33 Districts -> Constituencies -> Mandals -> Villages
     const telanganaData = {
       "రాజన్న సిరిసిల్ల": {
         "సిరిసిల్ల": {
@@ -671,177 +415,95 @@
         },
         "చొప్పదండి": {
           "చొప్పదండి": ["చొప్పదండి", "అర్నకొండ", "రుక్మాపూర్", "కొలిమికుంట"],
-          "గంగాధర": ["గంగాధర", "కురిక్యాల", "బూరుగుపల్లి", "మధురానగర్"],
-          "రామడుగు": ["రామడుగు", "వెదిర", "గోపాలరావుపేట", "కొక్కెరకుంట"]
+          "గంగాధర": ["గంగాధర", "కురిక్యాల", "బూరుగుపల్లి", "మధురానగర్"]
         },
-        "మానకొండూర్": {
-          "మానకొండూర్": ["మానకొండూర్", "శంషాబాద్", "ఊటూర్", "చెంజర్ల"],
-          "తిమ్మాపూర్": ["తిమ్మాపూర్", "అలుగునూర్", "నుస్తులాపూర్", "మన్నెంపల్లి"]
-        },
-        "హుజూరాబాద్": {
-          "హుజూరాబాద్": ["హుజూరాబాద్", "బోర్నపల్లి", "చెల్పూర్", "సింగాపూర్"],
-          "జమ్మికుంట": ["జమ్మికుంట", "వావిలాల", "తనుగుల", "మడిపల్లి"]
-        }
+        "మానకొండూర్": { "మానకొండూర్": ["మానకొండూర్", "శంషాబాద్", "ఊటూర్", "తిమ్మాపూర్"] },
+        "హుజూరాబాద్": { "హుజూరాబాద్": ["హుజూరాబాద్", "జమ్మికుంట", "బోర్నపల్లి", "చెల్పూర్"] }
       },
       "కామారెడ్డి": {
         "కామారెడ్డి": {
           "కామారెడ్డి": ["కామారెడ్డి", "దేవునిపల్లి", "అడ్లూర్", "టెక్రియాల్"],
-          "దోమకొండ": ["దోమకొండ", "అంచనూర్", "సంగమేశ్వర్", "ముత్యంపేట"],
-          "బీబీపేట": ["బీబీపేట", "ఇస్సానగర్", "తుజాల్‌పూర్", "యాడారం"],
-          "భిక్కనూర్": ["భిక్కనూర్", "జంగంపల్లి", "బస్వాపూర్", "రామేశ్వర్‌పల్లి"]
+          "దోమకొండ": ["దోమకొండ", "అంచనూర్", "సంగమేశ్వర్"],
+          "బీబీపేట": ["బీబీపేట", "ఇస్సానగర్", "తుజాల్‌పూర్"],
+          "భిక్కనూర్": ["భిక్కనూర్", "జంగంపల్లి", "బస్వాపూర్"]
         },
         "ఎల్లారెడ్డి": {
-          "ఎల్లారెడ్డి": ["ఎల్లారెడ్డి", "వెల్లట్ల", "మత్తమాల", "కళ్యాణి"],
-          "లింగంపేట": ["లింగంపేట", "శెట్పల్లి", "మెంగారం", "పోతాయిపల్లి"],
-          "నాగిరెడ్డిపేట": ["నాగిరెడ్డిపేట", "గోపాల్‌పేట", "తాండూర్", "మాల్తుమ్మెద"]
+          "ఎల్లారెడ్డి": ["ఎల్లారెడ్డి", "వెల్లట్ల", "లింగంపేట", "నాగిరెడ్డిపేట"]
         },
-        "బాన్సువాడ": {
-          "బాన్సువాడ": ["బాన్సువాడ", "కోనాపూర్", "బోర్లం", "దేశాయిపేట"],
-          "బీర్కూర్": ["బీర్కూర్", "కిష్టాపూర్", "దామరంచ", "తిమ్మాపూర్"]
-        },
-        "జుక్కల్": { "జుక్కల్": ["జుక్కల్", "కౌలాస్", "పెద్ద ఎడ్గి", "మద్నూర్"] }
+        "బాన్సువాడ": { "బాన్సువాడ": ["బాన్సువాడ", "బీర్కూర్", "కోనాపూర్"] }
       },
       "సిద్దిపేట": {
-        "సిద్దిపేట": {
-          "సిద్దిపేట అర్బన్": ["సిద్దిపేట", "నాసర్‌పుర", "ఇమాంబాద్", "మిట్టపల్లి"],
-          "నంగునూరు": ["నంగునూరు", "రాజగోపాల్‌పేట", "పాలమాకుల", "ఖాతా"]
-        },
-        "దుబ్బాక": {
-          "దుబ్బాక": ["దుబ్బాక", "చెల్లపూర్", "హబ్షీపూర్", "రఘోత్తంపల్లి"],
-          "మిరుదొడ్డి": ["మిరుదొడ్డి", "అక్బర్‌పేట", "భూంపల్లి", "అందె"]
-        },
-        "గజ్వేల్": { "గజ్వేల్": ["గజ్వేల్", "ప్రజ్ఞాపూర్", "ముట్రాజ్‌పల్లి", "కొండపాక"] }
+        "సిద్దిపేట": { "సిద్దిపేట అర్బన్": ["సిద్దిపేట", "నాసర్‌పుర", "నంగునూరు"] },
+        "దుబ్బాక": { "దుబ్బాక": ["దుబ్బాక", "మిరుదొడ్డి", "చెల్లపూర్"] },
+        "గజ్వేల్": { "గజ్వేల్": ["గజ్వేల్", "ప్రజ్ఞాపూర్", "కొండపాక"] }
       },
-      "హైదరాబాద్": {
-        "ఖైరతాబాద్": { "ఖైరతాబాద్": ["ఖైరతాబాద్", "సోమాజిగూడ", "బంజారాహిల్స్", "పంజాగుట్ట"] },
-        "జూబ్లీహిల్స్": { "షేక్‌పేట": ["జూబ్లీహిల్స్", "యూసుఫ్‌గూడ", "రహమత్‌నగర్", "బోరబండ"] },
-        "సికింద్రాబాద్": { "సికింద్రాబాద్": ["తార్నాక", "లాలాగూడ", "సీతాఫల్‌మండి", "మెట్టుగూడ"] },
-        "కూకట్‌పల్లి": { "కూకట్‌పల్లి": ["కూకట్‌పల్లి", "కెపిహెచ్‌బి", "మూసాపేట", "బాలానగర్"] }
-      },
-      "మేడ్చల్ మల్కాజిగిరి": {
-        "మేడ్చల్": { "మేడ్చల్": ["మేడ్చల్", "గుండ్లపోచంపల్లి", "అత్వెల్లి", "డబిల్‌పూర్"] },
-        "మల్కాజిగిరి": { "మల్కాజిగిరి": ["నేరేడ్‌మెట్", "అల్వాల్", "సఫిల్‌గూడ", "మౌలాలి"] },
-        "ఉప్పల్": { "ఉప్పల్": ["ఉప్పల్", "బోడుప్పల్", "పీర్జాదిగూడ", "నాచారం"] }
-      },
-      "రంగారెడ్డి": {
-        "ఎల్బీనగర్": { "సరూర్‌నగర్": ["ఎల్బీనగర్", "వనస్థలిపురం", "హయత్‌నగర్", "దిల్‌సుఖ్‌నగర్"] },
-        "శేరిలింగంపల్లి": { "శేరిలింగంపల్లి": ["గచ్చిబౌలి", "మాదాపూర్", "కొండాపూర్", "మియాపూర్"] },
-        "షాద్‌నగర్": { "ఫరూఖ్‌నగర్": ["షాద్‌నగర్", "కొత్తూర్", "నందిగామ", "కేశంపేట"] }
-      },
-      "వరంగల్": {
-        "వరంగల్ తూర్పు": { "వరంగల్": ["కాశీబుగ్గ", "కరీమాబాద్", "ఉర్సు", "రంగశాయిపేట"] },
-        "నర్సంపేట": { "నర్సంపేట": ["నర్సంపేట", "ఖానాపూర్", "దుగ్గొండి", "నల్లబెల్లి"] }
-      },
-      "హనుమకొండ": {
-        "వరంగల్ పశ్చిమ": { "హనుమకొండ": ["హనుమకొండ", "కాజీపేట", "సుబేదారి", "నక్కలగుట్ట"] },
-        "పరకాల": { "పరకాల": ["పరకాల", "ఆత్మకూర్", "శాయంపేట", "దామెర"] }
-      },
-      "నిజామాబాద్": {
-        "నిజామాబాద్ అర్బన్": { "నిజామాబాద్": ["వినాయక్ నగర్", "ఖలీల్‌వాడి", "సుభాష్ నగర్", "బోధన్ రోడ్"] },
-        "ఆర్మూర్": { "ఆర్మూర్": ["ఆర్మూర్", "మామిడిపల్లి", "పెర్కిట్", "నందిపేట"] },
-        "బోధన్": { "బోధన్": ["బోధన్", "రెంజల్", "ఎడపల్లి", "సాలూర"] }
-      },
-      "జగిత్యాల": {
-        "జగిత్యాల": { "జగిత్యాల": ["జగిత్యాల", "ధరూర్", "పొలాస", "రాయికల్"] },
-        "కోరుట్ల": { "కోరుట్ల": ["కోరుట్ల", "మెట్‌పల్లి", "ఇబ్రహీంపట్నం", "మల్లాపూర్"] },
-        "ధర్మపురి": { "ధర్మపురి": ["ధర్మపురి", "వెల్గటూర్", "గొల్లపల్లి", "పెగడపల్లి"] }
-      },
-      "పెద్దపల్లి": {
-        "పెద్దపల్లి": { "పెద్దపల్లి": ["పెద్దపల్లి", "సుల్తానాబాద్", "ఓదెల", "జూలపల్లి"] },
-        "రామగుండం": { "రామగుండం": ["గోదావరిఖని", "ఎన్టీపీసీ", "అంతర్గాం", "పాలకుర్తి"] },
-        "మంథని": { "మంథని": ["మంథని", "కమాన్‌పూర్", "ముత్తారం", "రామగిరి"] }
-      },
-      "ఖమ్మం": {
-        "ఖమ్మం": { "ఖమ్మం అర్బన్": ["ఖమ్మం", "ఖానాపురం", "రఘునాథపాలెం", "బోనకల్"] },
-        "పాలేరు": { "కూసుమంచి": ["కూసుమంచి", "నేలకొండపల్లి", "తిరుమలాయపాలెం", "ముదిగొండ"] },
-        "మధిర": { "మధిర": ["మధిర", "వైరా", "ఎర్రుపాలెం", "చింతకాని"] }
-      },
-      "నల్గొండ": {
-        "నల్గొండ": { "నల్గొండ": ["నల్గొండ", "తిప్పర్తి", "కనగల్", "మాడుగులపల్లి"] },
-        "మిర్యాలగూడ": { "మిర్యాలగూడ": ["మిర్యాలగూడ", "వేములపల్లి", "దామెరచర్ల", "అడవిదేవులపల్లి"] },
-        "నాగార్జున సాగర్": { "హాలియా": ["హాలియా", "నిడమనూరు", "పెద్దవూర", "త్రిపురారం"] }
-      },
-      "సూర్యాపేట": {
-        "సూర్యాపేట": { "సూర్యాపేట": ["సూర్యాపేట", "చివ్వెంల", "ఆత్మకూర్", "పెన్‌పహాడ్"] },
-        "కోదాడ": { "కోదాడ": ["కోదాడ", "హుజూర్‌నగర్", "నడిగూడెం", "మునగాల"] }
-      },
-      "మహబూబ్‌నగర్": {
-        "మహబూబ్‌నగర్": { "మహబూబ్‌నగర్": ["మహబూబ్‌నగర్", "హన్వాడ", "నవాబ్‌పేట", "భూత్పూర్"] },
-        "జడ్చర్ల": { "జడ్చర్ల": ["జడ్చర్ల", "బాదేపల్లి", "బాలానగర్", "మిడ్జిల్"] }
-      },
-      "ఆదిలాబాద్": { "ఆదిలాబాద్": { "ఆదిలాబాద్": ["ఆదిలాబాద్", "మావల", "బేల", "జైనథ్"] } },
-      "నిర్మల్": { "నిర్మల్": { "నిర్మల్": ["నిర్మల్", "సోన్", "దిలావర్‌పూర్", "లక్ష్మణచాంద"] } },
-      "మంచిర్యాల": { "మంచిర్యాల": { "మంచిర్యాల": ["మంచిర్యాల", "లక్సెట్టిపేట", "నస్పూర్", "హాజీపూర్"] } },
-      "కొమరంభీం ఆసిఫాబాద్": { "ఆసిఫాబాద్": { "ఆసిఫాబాద్": ["ఆసిఫాబాద్", "కాగజ్‌నగర్", "వాంకిడి", "కెరమెరి"] } },
-      "జయశంకర్ భూపాలపల్లి": { "భూపాలపల్లి": { "భూపాలపల్లి": ["భూపాలపల్లి", "గణపురం", "రేగొండ", "మొగుళ్లపల్లి"] } },
-      "ములుగు": { "ములుగు": { "ములుగు": ["ములుగు", "వెంకటాపూర్", "గోవిందరావుపేట", "తాడ్వాయి"] } },
-      "మహబూబాబాద్": { "మహబూబాబాద్": { "మహబూబాబాద్": ["మహబూబాబాద్", "కురవి", "కేసముద్రం", "తొర్రూర్"] } },
-      "జనగామ": { "జనగామ": { "జనగామ": ["జనగామ", "రఘునాథపల్లి", "లింగాలఘనపూర్", "స్టేషన్ ఘన్‌పూర్"] } },
-      "యాదాద్రి భువనగిరి": { "భువనగిరి": { "భువనగిరి": ["భువనగిరి", "బీబీనగర్", "ఆలేరు", "యాదగిరిగుట్ట"] } },
-      "సంగారెడ్డి": { "సంగారెడ్డి": { "సంగారెడ్డి": ["సంగారెడ్డి", "పటాన్‌చెరు", "జహీరాబాద్", "సదాశివపేట"] } },
-      "మెదక్": { "మెదక్": { "మెదక్": ["మెదక్", "పాపన్నపేట", "రామాయంపేట", "తూప్రాన్"] } },
-      "వికారాబాద్": { "వికారాబాద్": { "వికారాబాద్": ["వికారాబాద్", "తాండూర్", "పరిగి", "కొడంగల్"] } },
-      "నాగర్‌కర్నూల్": { "నాగర్‌కర్నూల్": { "నాగర్‌కర్నూల్": ["నాగర్‌కర్నూల్", "కల్వకుర్తి", "అచ్చంపేట", "కొల్లాపూర్"] } },
-      "వనపర్తి": { "వనపర్తి": { "వనపర్తి": ["వనపర్తి", "కొత్తకోట", "పెబ్బేరు", "గోపాల్‌పేట"] } },
-      "జోగులాంబ గద్వాల": { "గద్వాల": { "గద్వాల": ["గద్వాల", "అలంపూర్", "ఇటిక్యాల", "మల్దకల్"] } },
-      "నారాయణపేట": { "నారాయణపేట": { "నారాయణపేట": ["నారాయణపేట", "మక్తల్", "కోస్గి", "ఉట్కూర్"] } },
-      "భద్రాద్రి కొత్తగూడెం": { "కొత్తగూడెం": { "కొత్తగూడెం": ["కొత్తగూడెం", "పాల్వంచ", "భద్రాచలం", "ఇల్లందు"] } }
+      "హైదరాబాద్": { "ఖైరతాబాద్": { "ఖైరతాబాద్": ["ఖైరతాబాద్", "సోమాజిగూడ", "బంజారాహిల్స్", "సికింద్రాబాద్", "కూకట్‌పల్లి"] } },
+      "మేడ్చల్ మల్కాజిగిరి": { "మేడ్చల్": { "మేడ్చల్": ["మేడ్చల్", "మల్కాజిగిరి", "ఉప్పల్", "బోడుప్పల్"] } },
+      "రంగారెడ్డి": { "ఎల్బీనగర్": { "సరూర్‌నగర్": ["ఎల్బీనగర్", "గచ్చిబౌలి", "షాద్‌నగర్"] } },
+      "వరంగల్": { "వరంగల్ తూర్పు": { "వరంగల్": ["వరంగల్", "నర్సంపేట", "కాశీబుగ్గ"] } },
+      "హనుమకొండ": { "వరంగల్ పశ్చిమ": { "హనుమకొండ": ["హనుమకొండ", "కాజీపేట", "పరకాల"] } },
+      "నిజామాబాద్": { "నిజామాబాద్ అర్బన్": { "నిజామాబాద్": ["నిజామాబాద్", "ఆర్మూర్", "బోధన్"] } },
+      "జగిత్యాల": { "జగిత్యాల": { "జగిత్యాల": ["జగిత్యాల", "కోరుట్ల", "మెట్‌పల్లి", "ధర్మపురి"] } },
+      "పెద్దపల్లి": { "పెద్దపల్లి": { "పెద్దపల్లి": ["పెద్దపల్లి", "గోదావరిఖని", "మంథని"] } },
+      "ఖమ్మం": { "ఖమ్మం": { "ఖమ్మం అర్బన్": ["ఖమ్మం", "కూసుమంచి", "మధిర", "వైరా"] } },
+      "నల్గొండ": { "నల్గొండ": { "నల్గొండ": ["నల్గొండ", "మిర్యాలగూడ", "హాలియా"] } },
+      "సూర్యాపేట": { "సూర్యాపేట": { "సూర్యాపేట": ["సూర్యాపేట", "కోదాడ", "హుజూర్‌నగర్"] } },
+      "మహబూబ్‌నగర్": { "మహబూబ్‌నగర్": { "మహబూబ్‌నగర్": ["మహబూబ్‌నగర్", "జడ్చర్ల"] } },
+      "ఆదిలాబాద్": { "ఆదిలాబాద్": { "ఆదిలాబాద్": ["ఆదిలాబాద్"] } },
+      "నిర్మల్": { "నిర్మల్": { "నిర్మల్": ["నిర్మల్"] } },
+      "మంచిర్యాల": { "మంచిర్యాల": { "మంచిర్యాల": ["మంచిర్యాల"] } },
+      "కొమరంభీం ఆసిఫాబాద్": { "ఆసిఫాబాద్": { "ఆసిఫాబాద్": ["ఆసిఫాబాద్", "కాగజ్‌నగర్"] } },
+      "జయశంకర్ భూపాలపల్లి": { "భూపాలపల్లి": { "భూపాలపల్లి": ["భూపాలపల్లి"] } },
+      "ములుగు": { "ములుగు": { "ములుగు": ["ములుగు"] } },
+      "మహబూబాబాద్": { "మహబూబాబాద్": { "మహబూబాబాద్": ["మహబూబాబాద్"] } },
+      "జనగామ": { "జనగామ": { "జనగామ": ["జనగామ"] } },
+      "యాదాద్రి భువనగిరి": { "భువనగిరి": { "భువనగిరి": ["భువనగిరి", "యాదగిరిగుట్ట"] } },
+      "సంగారెడ్డి": { "సంగారెడ్డి": { "సంగారెడ్డి": ["సంగారెడ్డి", "పటాన్‌చెరు", "జహీరాబాద్"] } },
+      "మెదక్": { "మెదక్": { "మెదక్": ["మెదక్", "తూప్రాన్"] } },
+      "వికారాబాద్": { "వికారాబాద్": { "వికారాబాద్": ["వికారాబాద్", "తాండూర్"] } },
+      "నాగర్‌కర్నూల్": { "నాగర్‌కర్నూల్": { "నాగర్‌కర్నూల్": ["నాగర్‌కర్నూల్"] } },
+      "వనపర్తి": { "వనపర్తి": { "వనపర్తి": ["వనపర్తి"] } },
+      "జోగులాంబ గద్వాల": { "గద్వాల": { "గద్వాల": ["గద్వాల"] } },
+      "నారాయణపేట": { "నారాయణపేట": { "నారాయణపేట": ["నారాయణపేట"] } },
+      "భద్రాద్రి కొత్తగూడెం": { "కొత్తగూడెం": { "కొత్తగూడెం": ["కొత్తగూడెం", "భద్రాచలం"] } }
     };
 
     let allApprovedNews = [];
     let currentCategory = 'all';
-    let currentReporter = JSON.parse(localStorage.getItem('lg_reporter_session') || 'null');
-    let selectedPhotoFile = null;
     let deferredPrompt = null;
 
-    // PWA Install Handler
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredPrompt = e;
       document.getElementById('pwaInstallBtn').style.display = 'inline-block';
     });
     function installPWA() {
-      if (deferredPrompt) {
-        deferredPrompt.prompt();
-        deferredPrompt = null;
-      }
+      if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt = null; }
     }
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('sw.js').catch(() => {});
     }
 
-    // Time Ago Helper (లైవ్ సమయం)
     function timeAgo(dateString) {
       if (!dateString) return 'ఇప్పుడే';
-      const now = new Date();
-      const past = new Date(dateString);
-      const diffSec = Math.floor((now - past) / 1000);
+      const diffSec = Math.floor((new Date() - new Date(dateString)) / 1000);
       if (diffSec < 60) return 'ఇప్పుడే (Just now)';
       const diffMin = Math.floor(diffSec / 60);
       if (diffMin < 60) return `${diffMin} నిమిషాల క్రితం`;
       const diffHr = Math.floor(diffMin / 60);
       if (diffHr < 24) return `${diffHr} గంటల క్రితం`;
-      const diffDays = Math.floor(diffHr / 24);
-      return `${diffDays} రోజుల క్రితం`;
+      return `${Math.floor(diffHr / 24)} రోజుల క్రితం`;
     }
 
-    // Points Calculation Formula: 10 base points on approval + 1 point per 10 views
     function calcPoints(status, views) {
       if (status !== 'approved') return 0;
       return 10 + Math.floor((views || 0) / 10);
     }
 
-    // Initialize Districts
     function initDistrictDropdowns() {
       const distSel = document.getElementById('districtSelect');
-      const regDistSel = document.getElementById('regDistrict');
-      Object.keys(telanganaData).forEach(d => {
-        distSel.add(new Option(d, d));
-        regDistSel.add(new Option(d, d));
-      });
-      populateRegConstituency();
+      Object.keys(telanganaData).forEach(d => distSel.add(new Option(d, d)));
     }
-
     function onDistrictChange() {
       const d = document.getElementById('districtSelect').value;
       const cSel = document.getElementById('constituencySelect');
@@ -850,9 +512,7 @@
       cSel.innerHTML = '<option value="">-- నియోజకవర్గం --</option>';
       mSel.innerHTML = '<option value="">-- మండలం --</option>';
       vSel.innerHTML = '<option value="">-- గ్రామం --</option>';
-      if (d && telanganaData[d]) {
-        Object.keys(telanganaData[d]).forEach(c => cSel.add(new Option(c, c)));
-      }
+      if (d && telanganaData[d]) Object.keys(telanganaData[d]).forEach(c => cSel.add(new Option(c, c)));
       updateLocBanner();
     }
     function onConstituencyChange() {
@@ -862,9 +522,7 @@
       const vSel = document.getElementById('villageSelect');
       mSel.innerHTML = '<option value="">-- మండలం --</option>';
       vSel.innerHTML = '<option value="">-- గ్రామం --</option>';
-      if (d && c && telanganaData[d][c]) {
-        Object.keys(telanganaData[d][c]).forEach(m => mSel.add(new Option(m, m)));
-      }
+      if (d && c && telanganaData[d][c]) Object.keys(telanganaData[d][c]).forEach(m => mSel.add(new Option(m, m)));
       updateLocBanner();
     }
     function onMandalChange() {
@@ -873,20 +531,16 @@
       const m = document.getElementById('mandalSelect').value;
       const vSel = document.getElementById('villageSelect');
       vSel.innerHTML = '<option value="">-- గ్రామం --</option>';
-      if (d && c && m && telanganaData[d][c][m]) {
-        telanganaData[d][c][m].forEach(v => vSel.add(new Option(v, v)));
-      }
+      if (d && c && m && telanganaData[d][c][m]) telanganaData[d][c][m].forEach(v => vSel.add(new Option(v, v)));
       updateLocBanner();
     }
     function onVillageChange() { updateLocBanner(); }
-
     function resetLocation() {
       document.getElementById('districtSelect').value = '';
       onDistrictChange();
       document.getElementById('villageSearch').value = '';
       renderNews();
     }
-
     function updateLocBanner() {
       const d = document.getElementById('districtSelect').value;
       const c = document.getElementById('constituencySelect').value;
@@ -899,38 +553,7 @@
       renderNews();
     }
 
-    // Registration Location Cascade
-    function populateRegConstituency() {
-      const d = document.getElementById('regDistrict').value;
-      const cSel = document.getElementById('regConstituency');
-      cSel.innerHTML = '';
-      if (d && telanganaData[d]) {
-        Object.keys(telanganaData[d]).forEach(c => cSel.add(new Option(c, c)));
-      }
-      populateRegMandal();
-    }
-    function populateRegMandal() {
-      const d = document.getElementById('regDistrict').value;
-      const c = document.getElementById('regConstituency').value;
-      const mSel = document.getElementById('regMandal');
-      mSel.innerHTML = '';
-      if (d && c && telanganaData[d][c]) {
-        Object.keys(telanganaData[d][c]).forEach(m => mSel.add(new Option(m, m)));
-      }
-      populateRegVillage();
-    }
-    function populateRegVillage() {
-      const d = document.getElementById('regDistrict').value;
-      const c = document.getElementById('regConstituency').value;
-      const m = document.getElementById('regMandal').value;
-      const vSel = document.getElementById('regVillage');
-      vSel.innerHTML = '';
-      if (d && c && m && telanganaData[d][c][m]) {
-        telanganaData[d][c][m].forEach(v => vSel.add(new Option(v, v)));
-      }
-    }
-
-    // Load Live Approved News from Supabase
+    // Load Breaking Ticker + Approved News
     async function fetchApprovedNews() {
       const { data, error } = await db
         .from('news_posts')
@@ -940,9 +563,14 @@
 
       if (!error && data) {
         allApprovedNews = data;
-        if (data.length > 0) {
-          document.getElementById('breakingTicker').innerHTML = data.slice(0, 5)
-            .map(n => `<span>🔴 [${n.village}] ${n.title}</span>`).join('');
+        // Only Breaking Approved items show in top Breaking Scroller
+        const breakingItems = data.filter(n => n.breaking_approved === true);
+        if (breakingItems.length > 0) {
+          document.getElementById('breakingTicker').innerHTML = breakingItems
+            .map(n => `<span>🚨 [${n.village}] ${n.title}</span>`).join('');
+        } else {
+          document.getElementById('breakingTicker').innerHTML =
+            `<span>🔴 L &amp; G News — తెలంగాణ 33 జిల్లాలు, నియోజకవర్గాలు, మండలాలు మరియు గ్రామాల తాజా వార్తలు.</span>`;
         }
       }
       renderNews();
@@ -963,6 +591,7 @@
       const q = document.getElementById('villageSearch').value.trim().toLowerCase();
 
       const filtered = allApprovedNews.filter(item => {
+        if (item.category === 'breaking_only') return false;
         if (currentCategory === 'paper' && item.reporter_type !== 'paper') return false;
         if (currentCategory !== 'all' && currentCategory !== 'paper' && item.category !== currentCategory) return false;
         if (d && item.district !== d) return false;
@@ -979,15 +608,15 @@
         feed.innerHTML = `
           <div class="card" style="text-align:center;padding:24px;">
             <p style="font-weight:800;font-size:15px;margin-bottom:6px;">ఈ విభాగంలో ప్రస్తుతం వార్తలు లేవు</p>
-            <p style="font-size:13px;color:#64748b;margin-bottom:12px;">మీ ఊరి వార్త లేదా పేపర్ కటింగ్ పోస్ట్ చేయడానికి కింద ఉన్న "రిపోర్టర్స్ లాగిన్" ద్వారా సబ్మిట్ చేయండి.</p>
-            <button class="btn-read" style="background:#b91c1c;color:#fff;padding:8px 16px;" onclick="resetLocation()">అన్ని వార్తలు చూపించు</button>
+            <p style="font-size:13px;color:#64748b;margin-bottom:12px;">మీరు రిపోర్టర్ అయితే కింద ఉన్న "రిపోర్టర్ పోర్టల్" ద్వారా వార్త పోస్ట్ చేయండి.</p>
+            <a href="/reporter/" class="btn-read" style="background:#b91c1c;color:#fff;padding:8px 16px;text-decoration:none;display:inline-block;">✍️ రిపోర్టర్ పోర్టల్ ఓపెన్ చేయండి</a>
           </div>`;
         return;
       }
 
       feed.innerHTML = filtered.map(item => {
         const isPaper = item.reporter_type === 'paper';
-        const tagLabel = isPaper ? `📰 ${item.paper_name || 'పేపర్ కటింగ్'}` : 'లోకల్ న్యూస్';
+        const tagLabel = isPaper ? `📰 ${item.paper_name || 'పేపర్ కటింగ్'}` : (item.breaking_approved ? '🚨 బ్రేకింగ్' : 'లోకల్ న్యూస్');
         const shareMsg = encodeURIComponent(`*${item.title}*\n📍 ${item.village}, ${item.mandal} (${item.district})\n\nపూర్తి వార్త L & G News లో చూడండి:\nhttps://algmediahub.com`);
         return `
           <article class="news-card">
@@ -1015,11 +644,9 @@
       }).join('');
     }
 
-    // Open Article & Increment Views + Update Reporter Points
     async function openArticle(id) {
       const item = allApprovedNews.find(n => n.id === id);
       if (!item) return;
-
       const newViews = (item.views || 0) + 1;
       item.views = newViews;
       const newPostPoints = calcPoints('approved', newViews);
@@ -1033,13 +660,13 @@
       document.getElementById('modalWaShare').href = `https://wa.me/?text=${shareMsg}`;
       document.getElementById('articleModal').classList.add('open');
 
-      // Update view count & points in Supabase
       await db.from('news_posts').update({ views: newViews, earned_points: newPostPoints }).eq('id', id);
       await syncReporterTotalPoints(item.reporter_code);
       renderNews();
     }
 
     async function syncReporterTotalPoints(repCode) {
+      if (!repCode || repCode === 'ADMIN') return;
       const { data } = await db.from('news_posts').select('earned_points').eq('reporter_code', repCode).eq('status', 'approved');
       if (data) {
         const totalPts = data.reduce((sum, r) => sum + (r.earned_points || 0), 0);
@@ -1048,303 +675,125 @@
     }
 
     function closeModal(e) {
-      if (!e || e.target.id === 'articleModal') {
-        document.getElementById('articleModal').classList.remove('open');
-      }
+      if (!e || e.target.id === 'articleModal') document.getElementById('articleModal').classList.remove('open');
     }
 
-    // ==================== REPORTER AUTH & PORTAL ====================
-    function switchRepAuth(mode) {
-      document.getElementById('tabLoginBtn').classList.toggle('active', mode === 'login');
-      document.getElementById('tabRegBtn').classList.toggle('active', mode === 'register');
-      document.getElementById('repLoginForm').style.display = mode === 'login' ? 'block' : 'none';
-      document.getElementById('repRegisterForm').style.display = mode === 'register' ? 'block' : 'none';
-    }
-
-    function togglePaperNameField() {
-      const isPaper = document.getElementById('regType').value === 'paper';
-      document.getElementById('paperNameWrap').style.display = isPaper ? 'block' : 'none';
-    }
-
-    async function registerReporter() {
-      const type = document.getElementById('regType').value;
-      const paperName = document.getElementById('regPaperName').value.trim();
-      const name = document.getElementById('regName').value.trim();
-      const phone = document.getElementById('regPhone').value.trim();
-      const district = document.getElementById('regDistrict').value;
-      const constituency = document.getElementById('regConstituency').value;
-      const mandal = document.getElementById('regMandal').value;
-      const village = document.getElementById('regVillage').value;
-
-      if (!name || phone.length < 10) {
-        alert('దయచేసి మీ పూర్తి పేరు మరియు 10 అంకెల మొబైల్ నంబర్ ఎంటర్ చేయండి.');
-        return;
-      }
-      if (type === 'paper' && !paperName) {
-        alert('దయచేసి మీరు పనిచేసే న్యూస్ పేపర్ పేరు రాయండి.');
-        return;
-      }
-
-      const btn = document.getElementById('regSubmitBtn');
-      btn.disabled = true;
-      btn.textContent = 'ID తయారవుతోంది...';
-
-      // Generate Unique Reporter ID & Password
-      const randNum = Math.floor(1000 + Math.random() * 9000);
-      const repCode = type === 'paper' ? `LG-PPR-${randNum}` : `LG-REP-${randNum}`;
-      const password = `LG${Math.floor(1000 + Math.random() * 9000)}`;
-
-      const { data, error } = await db.from('reporters').insert([{
-        reporter_code: repCode,
-        password: password,
-        name: name,
-        phone: phone,
-        reporter_type: type,
-        paper_name: paperName,
-        district: district,
-        constituency: constituency,
-        mandal: mandal,
-        village: village,
-        points: 0
-      }]).select().single();
-
-      btn.disabled = false;
-      btn.textContent = 'రిజిస్టర్ చేసి ID & పాస్‌వర్డ్ పొందండి ✓';
-
-      if (error) {
-        alert('రిజిస్ట్రేషన్ లోపం: ' + error.message);
-        return;
-      }
-
-      document.getElementById('regCredResult').innerHTML = `
-        <div class="cred-box">
-          <strong>🎉 మీ రిపోర్టర్ అకౌంట్ సిద్ధమైంది! స్క్రీన్‌షాట్ తీసుకోండి:</strong><br/>
-          • <b>రిపోర్టర్ ID నంబర్:</b> <span style="font-size:15px;color:#b91c1c;">${repCode}</span><br/>
-          • <b>పాస్‌వర్డ్:</b> <span style="font-size:15px;color:#b91c1c;">${password}</span><br/>
-          <button class="btn-primary" style="margin-top:8px;background:#065f46;" onclick="autoFillAndLogin('${repCode}','${password}')">ఇప్పుడే లాగిన్ అవ్వండి ➔</button>
-        </div>`;
-    }
-
-    function autoFillAndLogin(id, pass) {
-      document.getElementById('loginRepId').value = id;
-      document.getElementById('loginRepPass').value = pass;
-      loginReporter();
-    }
-
-    async function loginReporter() {
-      const repId = document.getElementById('loginRepId').value.trim().toUpperCase();
-      const pass = document.getElementById('loginRepPass').value.trim();
-      if (!repId || !pass) {
-        alert('రిపోర్టర్ ID మరియు పాస్‌వర్డ్ రెండూ ఎంటర్ చేయండి.');
-        return;
-      }
-
-      const { data, error } = await db
-        .from('reporters')
-        .select('*')
-        .eq('reporter_code', repId)
-        .eq('password', pass)
-        .single();
-
-      if (error || !data) {
-        alert('తప్పు రిపోర్టర్ ID లేదా పాస్‌వర్డ్! దయచేసి సరిచూసుకోండి.');
-        return;
-      }
-
-      currentReporter = data;
-      localStorage.setItem('lg_reporter_session', JSON.stringify(data));
-      renderReporterDashboard();
-    }
-
-    function logoutReporter() {
-      currentReporter = null;
-      localStorage.removeItem('lg_reporter_session');
-      document.getElementById('repAuthView').style.display = 'block';
-      document.getElementById('repDashView').style.display = 'none';
-    }
-
-    async function renderReporterDashboard() {
-      if (!currentReporter) return;
-      document.getElementById('repAuthView').style.display = 'none';
-      document.getElementById('repDashView').style.display = 'block';
-
-      const isPaper = currentReporter.reporter_type === 'paper';
-      const badge = document.getElementById('dashBadge');
-      badge.textContent = isPaper ? `📰 న్యూస్ పేపర్ రిపోర్టర్ (${currentReporter.paper_name})` : '✍️ L & G లోకల్ రిపోర్టర్';
-      badge.className = isPaper ? 'rep-badge paper' : 'rep-badge';
-
-      document.getElementById('dashName').textContent = currentReporter.name;
-      document.getElementById('dashIdText').textContent = `ID: ${currentReporter.reporter_code}`;
-      document.getElementById('dashLocText').textContent = `📍 ${currentReporter.village}, ${currentReporter.mandal}, ${currentReporter.district}`;
-
-      if (isPaper) {
-        document.getElementById('postFormHeading').textContent = '📰 పేపర్ కటింగ్ & వార్త అప్‌లోడ్ చేయండి';
-        document.getElementById('photoDropLabel').textContent = 'ఇక్కడ నొక్కి నిన్నటి / నేటి పేపర్ కటింగ్ ఫోటో సెలెక్ట్ చేయండి';
-        document.getElementById('postCatWrap').style.display = 'none';
-      } else {
-        document.getElementById('postFormHeading').textContent = '📸 కొత్త వార్త & ఫోటో పోస్ట్ చేయండి';
-        document.getElementById('photoDropLabel').textContent = 'ఇక్కడ నొక్కి వార్త ఫోటో సెలెక్ట్ చేయండి';
-        document.getElementById('postCatWrap').style.display = 'block';
-      }
-
-      await loadReporterPosts();
-    }
-
-    function previewPostImage(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      selectedPhotoFile = file;
-      const preview = document.getElementById('photoPreview');
-      preview.src = URL.createObjectURL(file);
-      preview.style.display = 'inline-block';
-    }
-
-    async function submitReporterPost() {
-      if (!currentReporter) return;
-      const title = document.getElementById('postTitle').value.trim();
-      const matter = document.getElementById('postMatter').value.trim();
-      const category = currentReporter.reporter_type === 'paper' ? 'paper' : document.getElementById('postCategory').value;
-
-      if (!selectedPhotoFile) {
-        alert('దయచేసి ముందుగా ఫోటో లేదా పేపర్ కటింగ్ సెలెక్ట్ చేయండి.');
-        return;
-      }
-      if (!title || !matter) {
-        alert('దయచేసి హెడ్‌లైన్ మరియు పూర్తి మ్యాటర్ రాయండి.');
-        return;
-      }
-
-      const btn = document.getElementById('submitPostBtn');
-      btn.disabled = true;
-      btn.textContent = 'ఫోటో అప్‌లోడ్ అవుతోంది...';
-
-      // Upload image to Supabase Storage
-      const ext = selectedPhotoFile.name.split('.').pop() || 'jpg';
-      const fileName = `${currentReporter.reporter_code}_${Date.now()}.${ext}`;
-      const { error: upErr } = await db.storage.from('news-images').upload(fileName, selectedPhotoFile);
-
-      if (upErr) {
-        btn.disabled = false;
-        btn.textContent = 'అప్రూవల్ కోసం సబ్మిట్ చేయండి 📤';
-        alert('ఫోటో అప్‌లోడ్ లోపం: ' + upErr.message);
-        return;
-      }
-
-      const { data: pubUrlData } = db.storage.from('news-images').getPublicUrl(fileName);
-      const imgUrl = pubUrlData.publicUrl;
-
-      const { error: insErr } = await db.from('news_posts').insert([{
-        reporter_code: currentReporter.reporter_code,
-        reporter_name: currentReporter.name,
-        reporter_type: currentReporter.reporter_type,
-        paper_name: currentReporter.paper_name || '',
-        district: currentReporter.district,
-        constituency: currentReporter.constituency,
-        mandal: currentReporter.mandal,
-        village: currentReporter.village,
-        category: category,
-        title: title,
-        full_text: matter,
-        img_url: imgUrl,
-        status: 'pending',
-        views: 0,
-        earned_points: 0
-      }]);
-
-      btn.disabled = false;
-      btn.textContent = 'అప్రూవల్ కోసం సబ్మిట్ చేయండి 📤';
-
-      if (insErr) {
-        alert('పోస్ట్ సబ్మిట్ లోపం: ' + insErr.message);
-        return;
-      }
-
-      alert('✅ మీ పోస్ట్ విజయవంతంగా సబ్మిట్ అయింది! అడ్మిన్ అప్రూవల్ అయిన వెంటనే పబ్లిక్‌లో కనిపిస్తుంది.');
-      document.getElementById('postTitle').value = '';
-      document.getElementById('postMatter').value = '';
-      document.getElementById('photoPreview').style.display = 'none';
-      selectedPhotoFile = null;
-      await loadReporterPosts();
-    }
-
-    async function loadReporterPosts() {
-      if (!currentReporter) return;
-      const { data, error } = await db
-        .from('news_posts')
-        .select('*')
-        .eq('reporter_code', currentReporter.reporter_code)
-        .order('created_at', { ascending: false });
-
-      if (error || !data) return;
-
-      let totalViews = 0;
-      let totalPoints = 0;
-      data.forEach(p => {
-        totalViews += (p.views || 0);
-        totalPoints += calcPoints(p.status, p.views);
-      });
-
-      document.getElementById('dashPostsCount').textContent = data.length;
-      document.getElementById('dashViewsCount').textContent = totalViews;
-      document.getElementById('dashPointsCount').textContent = `${totalPoints} ⭐`;
-
-      const listEl = document.getElementById('myPostsList');
-      if (data.length === 0) {
-        listEl.innerHTML = '<p style="font-size:13px;color:#64748b;text-align:center;">మీరు ఇంకా ఏ పోస్టులు చేయలేదు.</p>';
-        return;
-      }
-
-      listEl.innerHTML = data.map(p => {
-        let statusHtml = `<span class="status-pill status-pending">⏳ అప్రూవల్ కోసం వేచి ఉంది</span>`;
-        let liveTimeHtml = `సబ్మిట్: ${timeAgo(p.created_at)}`;
-        if (p.status === 'approved') {
-          statusHtml = `<span class="status-pill status-approved">✅ Approved (పబ్లిష్ అయింది)</span>`;
-          liveTimeHtml = `🕒 పబ్లిష్ అయి: ${timeAgo(p.approved_at || p.created_at)}`;
-        } else if (p.status === 'rejected') {
-          statusHtml = `<span class="status-pill status-rejected">❌ తిరస్కరించబడింది</span>`;
-        }
-        const pts = calcPoints(p.status, p.views);
-
-        return `
-          <div style="border:1px solid #e2e8f0;border-radius:10px;padding:10px;background:#f8fafc;">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-              ${statusHtml}
-              <span style="font-size:11px;color:#64748b;">${liveTimeHtml}</span>
-            </div>
-            <div style="display:flex;gap:10px;align-items:center;">
-              <img src="${p.img_url}" style="width:68px;height:68px;object-fit:cover;border-radius:8px;flex-shrink:0;" />
-              <div>
-                <div style="font-weight:800;font-size:13.5px;margin-bottom:4px;">${p.title}</div>
-                <div style="font-size:12px;font-weight:700;color:#0f172a;">
-                  👁️ ${p.views || 0} వ్యూస్ &nbsp;|&nbsp; <span style="color:#b45309;">⭐ +${pts} పాయింట్స్</span>
-                </div>
-              </div>
-            </div>
-          </div>`;
-      }).join('');
-    }
-
-    // ==================== ADMIN APPROVAL PANEL ====================
+    // ==================== ADMIN PANEL (SEPARATE BREAKING & REGULAR APPROVAL) ====================
     function loginAdmin() {
       const pass = document.getElementById('adminPassInput').value.trim();
-      if (pass !== ADMIN_SECRET) {
-        alert('తప్పు అడ్మిన్ పాస్‌వర్డ్!');
-        return;
-      }
+      if (pass !== ADMIN_SECRET) { alert('తప్పు అడ్మిన్ పాస్‌వర్డ్!'); return; }
       document.getElementById('adminLoginCard').style.display = 'none';
       document.getElementById('adminDashCard').style.display = 'block';
-      loadAdminPending();
-      loadAdminReporters();
+      loadAdminAll();
     }
 
-    async function loadAdminPending() {
+    async function loadAdminAll() {
+      await loadAdminBreakingSection();
+      await loadAdminPendingNews();
+      await loadAdminReporters();
+    }
+
+    async function addDirectBreakingNews() {
+      const text = document.getElementById('adminDirectBreakingText').value.trim();
+      if (!text) return;
+      await db.from('news_posts').insert([{
+        reporter_code: 'ADMIN',
+        reporter_name: 'L & G Desk',
+        reporter_type: 'local',
+        district: 'తెలంగాణ',
+        constituency: 'తెలంగాణ',
+        mandal: 'తెలంగాణ',
+        village: 'బ్రేకింగ్',
+        category: 'breaking_only',
+        title: text,
+        full_text: text,
+        img_url: 'https://placehold.co/600x300/b91c1c/ffffff.png?text=BREAKING+NEWS',
+        status: 'approved',
+        is_breaking: true,
+        breaking_approved: true,
+        approved_at: new Date().toISOString()
+      }]);
+      document.getElementById('adminDirectBreakingText').value = '';
+      loadAdminAll();
+      fetchApprovedNews();
+    }
+
+    async function loadAdminBreakingSection() {
+      // 1. Pending Breaking News submitted by reporters
+      const { data: pendingBr } = await db
+        .from('news_posts')
+        .select('*')
+        .eq('is_breaking', true)
+        .eq('breaking_approved', false)
+        .neq('status', 'rejected')
+        .order('created_at', { ascending: false });
+
+      const pendEl = document.getElementById('adminPendingBreakingList');
+      if (!pendingBr || pendingBr.length === 0) {
+        pendEl.innerHTML = '<p style="font-size:12.5px;color:#64748b;">బ్రేకింగ్ న్యూస్ అప్రూవల్ కోసం పెండింగ్ ఏవీ లేవు ✓</p>';
+      } else {
+        pendEl.innerHTML = pendingBr.map(p => `
+          <div style="border:1.5px solid #f59e0b;border-radius:10px;padding:10px;background:#fff;">
+            <div style="font-size:11px;font-weight:800;color:#b91c1c;">🚨 బ్రేకింగ్ రిక్వెస్ట్ • ${p.reporter_name} (${p.reporter_code}) • 📍 ${p.village}</div>
+            <div style="font-weight:800;font-size:14px;margin:4px 0;">${p.title}</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px;">
+              <button onclick="approveBreaking('${p.id}','${p.reporter_code}', true)" style="background:#16a34a;color:#fff;border:none;padding:7px;border-radius:7px;font-weight:800;cursor:pointer;">🚨 Breaking Approve</button>
+              <button onclick="approveBreaking('${p.id}','${p.reporter_code}', false)" style="background:#dc2626;color:#fff;border:none;padding:7px;border-radius:7px;font-weight:800;cursor:pointer;">❌ Reject</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // 2. Live Breaking News currently in scroller
+      const { data: liveBr } = await db
+        .from('news_posts')
+        .select('*')
+        .eq('breaking_approved', true)
+        .order('approved_at', { ascending: false });
+
+      const liveEl = document.getElementById('adminLiveBreakingList');
+      if (!liveBr || liveBr.length === 0) {
+        liveEl.innerHTML = '<p style="font-size:12.5px;color:#64748b;">ప్రస్తుతం స్క్రోలర్‌లో ప్రత్యేక బ్రేకింగ్ లైన్స్ లేవు.</p>';
+      } else {
+        liveEl.innerHTML = liveBr.map(b => `
+          <div style="display:flex;justify-content:space-between;align-items:center;background:#fff;padding:7px 10px;border-radius:8px;border:1px solid #fde68a;margin-bottom:6px;font-size:12.5px;">
+            <span>🚨 <b>[${b.village}]</b> ${b.title}</span>
+            <button onclick="removeFromScroller('${b.id}')" style="background:#fee2e2;color:#b91c1c;border:none;padding:4px 8px;border-radius:6px;font-weight:800;cursor:pointer;margin-left:8px;">తీసేయి</button>
+          </div>
+        `).join('');
+      }
+    }
+
+    async function approveBreaking(postId, repCode, isApproved) {
+      if (isApproved) {
+        await db.from('news_posts').update({
+          status: 'approved',
+          breaking_approved: true,
+          approved_at: new Date().toISOString(),
+          earned_points: 15
+        }).eq('id', postId);
+        await syncReporterTotalPoints(repCode);
+      } else {
+        await db.from('news_posts').update({ is_breaking: false, breaking_approved: false }).eq('id', postId);
+      }
+      loadAdminAll();
+      fetchApprovedNews();
+    }
+
+    async function removeFromScroller(postId) {
+      await db.from('news_posts').update({ breaking_approved: false }).eq('id', postId);
+      loadAdminAll();
+      fetchApprovedNews();
+    }
+
+    async function loadAdminPendingNews() {
       const { data } = await db
         .from('news_posts')
         .select('*')
         .eq('status', 'pending')
         .order('created_at', { ascending: false });
 
-      const container = document.getElementById('adminPendingList');
+      const container = document.getElementById('adminPendingNewsList');
       if (!data || data.length === 0) {
         container.innerHTML = '<p style="font-size:13px;color:#64748b;text-align:center;">అప్రూవల్ కోసం పెండింగ్ వార్తలు ఏవీ లేవు ✓</p>';
         return;
@@ -1368,17 +817,13 @@
     }
 
     async function decidePost(postId, repCode, decision) {
-      const updateObj = {
+      await db.from('news_posts').update({
         status: decision,
         approved_at: decision === 'approved' ? new Date().toISOString() : null,
         earned_points: decision === 'approved' ? 10 : 0
-      };
-      await db.from('news_posts').update(updateObj).eq('id', postId);
-      if (decision === 'approved') {
-        await syncReporterTotalPoints(repCode);
-      }
-      loadAdminPending();
-      loadAdminReporters();
+      }).eq('id', postId);
+      if (decision === 'approved') await syncReporterTotalPoints(repCode);
+      loadAdminAll();
       fetchApprovedNews();
     }
 
@@ -1400,18 +845,13 @@
       `).join('');
     }
 
-    // Navigation Switching
     function switchMainTab(tab, navEl) {
       document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
       if (navEl) navEl.classList.add('active');
-
       document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
       if (tab === 'home') {
         document.getElementById('homeSection').classList.add('active');
         fetchApprovedNews();
-      } else if (tab === 'reporter') {
-        document.getElementById('reporterSection').classList.add('active');
-        if (currentReporter) renderReporterDashboard();
       } else if (tab === 'admin') {
         document.getElementById('adminSection').classList.add('active');
       }
@@ -1424,7 +864,6 @@
       setCategory('paper', paperBtn);
     }
 
-    // Boot App
     initDistrictDropdowns();
     fetchApprovedNews();
   </script>
