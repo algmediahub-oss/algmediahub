@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>L &amp; G Reporter Portal — రిపోర్టర్స్ పోర్టల్ | algmediahub.com</title>
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --primary: #c81e1e;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans Telugu', 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg); color: var(--text); padding-bottom: 40px; line-height: 1.5;
+    }
+    .rep-header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #fff; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+    .rep-brand { display: flex; align-items: center; gap: 10px; }
+    .rep-logo {
+      background: #c81e1e; color: #fff; font-weight: 800; padding: 5px 10px; border-radius: 8px; font-size: 16px;
+    }
+    .home-link {
+      background: rgba(255,255,255,0.14); color: #fff; text-decoration: none;
+      padding: 6px 11px; border-radius: 8px; font-size: 12px; font-weight: 700;
+    }
+    .container { max-width: 680px; margin: 0 auto; padding: 14px; }
+    .card {
+      background: var(--card); border-radius: 14px; padding: 15px;
+      border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.05); margin-bottom: 14px;
+    }
+    .card-title { font-size: 15px; font-weight: 800; color: var(--primary); margin-bottom: 10px; }
+    .sub-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+    .sub-tab {
+      padding: 10px; border-radius: 9px; border: 1.5px solid var(--border);
+      background: #fff; font-family: inherit; font-weight: 800; font-size: 13.5px; cursor: pointer;
+    }
+    .sub-tab.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    .field select, .field input, .field textarea {
+      width: 100%; padding: 10px 12px; border-radius: 9px; border: 1.5px solid var(--border);
+      background: #f8fafc; font-family: inherit; font-size: 14px; font-weight: 600; color: var(--text); outline: none;
+    }
+    .btn-primary {
+      width: 100%; background: var(--primary); color: #fff; border: none;
+      padding: 12px; border-radius: 10px; font-family: inherit; font-size: 14.5px; font-weight: 800; cursor: pointer;
+    }
+    .btn-primary:disabled { opacity: 0.6; }
+
+    .profile-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #fff; border-radius: 14px; padding: 16px; margin-bottom: 14px;
+    }
+    .rep-badge {
+      display: inline-block; background: #fbbf24; color: #0f172a;
+      font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 6px; margin-bottom: 5px;
+    }
+    .rep-badge.paper { background: #38bdf8; color: #0f172a; }
+    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+    .stat-box { background: rgba(255,255,255,0.1); border-radius: 9px; padding: 9px; text-align: center; }
+    .stat-val { font-size: 18px; font-weight: 800; color: #4ade80; }
+    .stat-lbl { font-size: 11px; color: #cbd5e1; }
+
+    .photo-drop {
+      border: 2px dashed #94a3b8; border-radius: 12px; padding: 16px;
+      text-align: center; background: #f8fafc; cursor: pointer; margin-bottom: 12px;
+    }
+    .photo-drop img { max-height: 200px; max-width: 100%; border-radius: 8px; margin-top: 8px; display: none; }
+
+    .breaking-check-box {
+      background: #fef2f2; border: 1.5px solid #fca5a5; border-radius: 10px;
+      padding: 10px 12px; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; cursor: pointer;
+    }
+    .breaking-check-box input { width: 18px; height: 18px; accent-color: #b91c1c; }
+
+    .status-pill { font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 6px; display: inline-block; }
+    .status-pending { background: #fef3c7; color: #92400e; }
+    .status-approved { background: #dcfce7; color: #166534; }
+    .status-rejected { background: #fee2e2; color: #991b1b; }
+    .cred-box {
+      background: #ecfdf5; border: 1.5px solid #34d399; border-radius: 10px;
+      padding: 12px; margin-top: 12px; font-size: 13.5px; color: #065f46;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="rep-header">
+    <div class="rep-brand">
+      <div class="rep-logo">L &amp; G</div>
+      <div>
+        <div style="font-weight:800;font-size:15px;">రిపోర్టర్స్ పోర్టల్</div>
+        <div style="font-size:11px;color:#cbd5e1;">Reporter Folder • algmediahub.com/reporter</div>
+      </div>
+    </div>
+    <a href="/" class="home-link">🏠 మెయిన్ న్యూస్</a>
+  </header>
+
+  <main class="container">
+
+    <!-- AUTH CARD -->
+    <div id="repAuthView" class="card">
+      <div class="card-title">✍️ L &amp; G రిపోర్టర్ లాగిన్ &amp; రిజిస్ట్రేషన్</div>
+      <div class="sub-tabs">
+        <button class="sub-tab active" id="tabLoginBtn" onclick="switchRepAuth('login')">రిపోర్టర్ లాగిన్</button>
+        <button class="sub-tab" id="tabRegBtn" onclick="switchRepAuth('register')">కొత్త రిపోర్టర్ రిజిస్టర్</button>
+      </div>
+
+      <!-- Login Form -->
+      <div id="repLoginForm">
+        <div class="field">
+          <label>రిపోర్టర్ ID నంబర్ (ఉదా: LG-REP-1001 లేదా LG-PPR-2001)</label>
+          <input type="text" id="loginRepId" placeholder="మీ ID నంబర్ ఎంటర్ చేయండి" style="text-transform:uppercase;" />
+        </div>
+        <div class="field">
+          <label>పాస్‌వర్డ్ (Password)</label>
+          <input type="password" id="loginRepPass" placeholder="మీ పాస్‌వర్డ్ ఎంటర్ చేయండి" />
+        </div>
+        <button class="btn-primary" onclick="loginReporter()">లాగిన్ అవ్వండి ➔</button>
+      </div>
+
+      <!-- Register Form -->
+      <div id="repRegisterForm" style="display:none;">
+        <div class="field">
+          <label>రిపోర్టర్ రకం ఎంచుకోండి</label>
+          <select id="regType" onchange="togglePaperNameField()">
+            <option value="local">1. L &amp; G లోకల్ / సిటిజన్ రిపోర్టర్ (గ్రామ వార్తలు &amp; ఫోటోలు)</option>
+            <option value="paper">2. ప్రింట్ / న్యూస్ పేపర్ రిపోర్టర్ (పేపర్ కటింగ్స్ విభాగం)</option>
+          </select>
+        </div>
+        <div class="field" id="paperNameWrap" style="display:none;">
+          <label>న్యూస్ పేపర్ పేరు (ఉదా: ఈనాడు, సాక్షి, ఆంధ్రజ్యోతి, నమస్తే తెలంగాణ)</label>
+          <input type="text" id="regPaperName" placeholder="న్యూస్ పేపర్ పేరు రాయండి" />
+        </div>
+        <div class="field">
+          <label>పూర్తి పేరు (Full Name)</label>
+          <input type="text" id="regName" placeholder="మీ పూర్తి పేరు" />
+        </div>
+        <div class="field">
+          <label>మొబైల్ నంబర్ (Mobile Number)</label>
+          <input type="tel" id="regPhone" placeholder="10 అంకెల మొబైల్ నంబర్" maxlength="10" />
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label>జిల్లా (District)</label>
+            <select id="regDistrict" onchange="populateRegConstituency()"></select>
+          </div>
+          <div class="field">
+            <label>నియోజకవర్గం</label>
+            <select id="regConstituency" onchange="populateRegMandal()"></select>
+          </div>
+          <div class="field">
+            <label>మండలం</label>
+            <select id="regMandal" onchange="populateRegVillage()"></select>
+          </div>
+          <div class="field">
+            <label>గ్రామం</label>
+            <select id="regVillage"></select>
+          </div>
+        </div>
+        <button class="btn-primary" id="regSubmitBtn" onclick="registerReporter()">రిజిస్టర్ చేసి ID &amp; పాస్‌వర్డ్ పొందండి ✓</button>
+        <div id="regCredResult"></div>
+      </div>
+    </div>
+
+    <!-- REPORTER DASHBOARD -->
+    <div id="repDashView" style="display:none;">
+      <div class="profile-hero">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+          <div>
+            <span class="rep-badge" id="dashBadge">L &amp; G రిపోర్టర్</span>
+            <h2 id="dashName" style="font-size:18px;font-weight:800;"></h2>
+            <div id="dashIdText" style="font-size:12.5px;color:#fbbf24;font-weight:700;"></div>
+            <div id="dashLocText" style="font-size:11.5px;color:#cbd5e1;margin-top:2px;"></div>
+          </div>
+          <button onclick="logoutReporter()" style="background:#ef4444;color:#fff;border:none;padding:6px 11px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer;">లాగౌట్</button>
+        </div>
+        <div class="stats-row">
+          <div class="stat-box">
+            <div class="stat-val" id="dashPostsCount">0</div>
+            <div class="stat-lbl">పోస్టులు</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="dashViewsCount">0</div>
+            <div class="stat-lbl">మొత్తం వ్యూస్</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="dashPointsCount" style="color:#fbbf24;">0 ⭐</div>
+            <div class="stat-lbl">నా పాయింట్స్</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Post Upload Card -->
+      <div class="card">
+        <div class="card-title" id="postFormHeading">📸 కొత్త వార్త &amp; ఫోటో పోస్ట్ చేయండి</div>
+
+        <div class="photo-drop" onclick="document.getElementById('postPhotoInput').click()">
+          <div style="font-size:30px;">🖼️</div>
+          <div id="photoDropLabel" style="font-weight:800;font-size:13.5px;">ఇక్కడ నొక్కి ఫోటో / పేపర్ కటింగ్ సెలెక్ట్ చేయండి</div>
+          <div style="font-size:11.5px;color:#64748b;">గ్యాలరీ లేదా కెమెరా నుండి నేరుగా అప్‌లోడ్ అవుతుంది</div>
+          <img id="photoPreview" alt="Preview" />
+        </div>
+        <input type="file" id="postPhotoInput" accept="image/*" style="display:none;" onchange="previewPostImage(event)" />
+
+        <div class="field" id="postCatWrap">
+          <label>వార్త విభాగం (Category)</label>
+          <select id="postCategory">
+            <option value="local">నా గ్రామం / లోకల్ వార్త</option>
+            <option value="state">తెలంగాణ &amp; జాతీయం</option>
+            <option value="global">గ్లోబల్ &amp; గల్ఫ్</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>హెడ్‌లైన్ (Headline)</label>
+          <input type="text" id="postTitle" placeholder="వార్త ముఖ్య శీర్షిక రాయండి..." />
+        </div>
+
+        <div class="field">
+          <label>పూర్తి మ్యాటర్ (News Matter)</label>
+          <textarea id="postMatter" rows="4" placeholder="పూర్తి వార్త వివరాలను ఇక్కడ రాయండి..."></textarea>
+        </div>
+
+        <!-- Breaking News Checkbox -->
+        <label class="breaking-check-box">
+          <input type="checkbox" id="isBreakingCheck" />
+          <div>
+            <div style="font-weight:800;font-size:13px;color:#b91c1c;">🚨 ఇది బ్రేకింగ్ న్యూస్ (Breaking News)</div>
+            <div style="font-size:11px;color:#64748b;">అడ్మిన్ అప్రూవ్ చేస్తే పైన బ్రేకింగ్ స్క్రోలర్‌లో వస్తుంది</div>
+          </div>
+        </label>
+
+        <button class="btn-primary" id="submitPostBtn" onclick="submitReporterPost()">అప్రూవల్ కోసం సబ్మిట్ చేయండి 📤</button>
+      </div>
+
+      <!-- Reporter Posts List -->
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <div class="card-title" style="margin:0;">📋 నా పోస్టులు (స్టేటస్, వ్యూస్ &amp; పాయింట్స్)</div>
+          <button onclick="loadReporterPosts()" style="background:#fee2e2;color:#b91c1c;border:none;padding:4px 10px;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer;">రీఫ్రెష్</button>
+        </div>
+        <div id="myPostsList" style="display:flex;flex-direction:column;gap:10px;"></div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    const SUPABASE_URL = 'https://wyaldudstzybiezrfdii.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_SO_seLVHlImC8Fr_K5pTgA_jDz2IWmh';
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    const telanganaData = {
+      "రాజన్న సిరిసిల్ల": {
+        "సిరిసిల్ల": {
+          "గంభీరావుపేట": ["గంభీరావుపేట", "నర్మాల", "లింగన్నపేట", "సముద్రలింగాపూర్", "మల్లుపల్లి", "కొత్తపల్లి", "దమ్మన్నపేట", "ముచ్చర్ల"],
+          "ముస్తాబాద్": ["ముస్తాబాద్", "ఆవునూర్", "గూడెం", "పోతుగల్", "మద్దికుంట", "నామాపూర్"],
+          "ఎల్లారెడ్డిపేట": ["ఎల్లారెడ్డిపేట", "బొప్పాపూర్", "రాచర్ల గొల్లపల్లి", "అల్మాస్‌పూర్", "నారాయణపూర్"],
+          "తంగళ్లపల్లి": ["తంగళ్లపల్లి", "నేరెళ్ల", "మండెపల్లి", "జిల్లెల్ల", "బద్దెనపల్లి"],
+          "వీర్నపల్లి": ["వీర్నపల్లి", "కంచర్ల", "వనపర్తి", "మద్దిమల్ల"]
+        },
+        "వేములవాడ": {
+          "వేములవాడ": ["వేములవాడ", "తిప్పాపూర్", "నాంపల్లి", "శాత్రాజ్‌పల్లి", "అగ్రహారం"],
+          "వేములవాడ రూరల్": ["మర్రిపల్లి", "చెక్కపల్లి", "హన్మాజీపేట", "బొల్లారం"],
+          "చందుర్తి": ["చందుర్తి", "మూడపల్లి", "రుద్రంగి", "లింగంపేట"],
+          "కోనరావుపేట": ["కోనరావుపేట", "నిజామాబాద్", "మల్కపేట", "బావుసాయిపేట"],
+          "బోయినపల్లి": ["బోయినపల్లి", "కొదురుపాక", "విలాసాగర్", "మల్లాపూర్"]
+        }
+      },
+      "కరీంనగర్": {
+        "కరీంనగర్": { "కరీంనగర్ రూరల్": ["బొమ్మకల్", "దుర్శేడ్", "కొత్తపల్లి", "రేకుర్తి"] },
+        "చొప్పదండి": { "చొప్పదండి": ["చొప్పదండి", "గంగాధర", "రామడుగు"] },
+        "మానకొండూర్": { "మానకొండూర్": ["మానకొండూర్", "తిమ్మాపూర్"] },
+        "హుజూరాబాద్": { "హుజూరాబాద్": ["హుజూరాబాద్", "జమ్మికుంట"] }
+      },
+      "కామారెడ్డి": {
+        "కామారెడ్డి": { "కామారెడ్డి": ["కామారెడ్డి", "దోమకొండ", "బీబీపేట", "భిక్కనూర్"] },
+        "ఎల్లారెడ్డి": { "ఎల్లారెడ్డి": ["ఎల్లారెడ్డి", "లింగంపేట", "నాగిరెడ్డిపేట"] },
+        "బాన్సువాడ": { "బాన్సువాడ": ["బాన్సువాడ", "బీర్కూర్"] }
+      },
+      "సిద్దిపేట": {
+        "సిద్దిపేట": { "సిద్దిపేట అర్బన్": ["సిద్దిపేట", "నంగునూరు"] },
+        "దుబ్బాక": { "దుబ్బాక": ["దుబ్బాక", "మిరుదొడ్డి"] },
+        "గజ్వేల్": { "గజ్వేల్": ["గజ్వేల్", "కొండపాక"] }
+      },
+      "హైదరాబాద్": { "ఖైరతాబాద్": { "ఖైరతాబాద్": ["ఖైరతాబాద్", "సికింద్రాబాద్", "కూకట్‌పల్లి"] } },
+      "మేడ్చల్ మల్కాజిగిరి": { "మేడ్చల్": { "మేడ్చల్": ["మేడ్చల్", "మల్కాజిగిరి", "ఉప్పల్"] } },
+      "రంగారెడ్డి": { "ఎల్బీనగర్": { "సరూర్‌నగర్": ["ఎల్బీనగర్", "గచ్చిబౌలి", "షాద్‌నగర్"] } },
+      "వరంగల్": { "వరంగల్ తూర్పు": { "వరంగల్": ["వరంగల్", "నర్సంపేట"] } },
+      "హనుమకొండ": { "వరంగల్ పశ్చిమ": { "హనుమకొండ": ["హనుమకొండ", "కాజీపేట", "పరకాల"] } },
+      "నిజామాబాద్": { "నిజామాబాద్ అర్బన్": { "నిజామాబాద్": ["నిజామాబాద్", "ఆర్మూర్", "బోధన్"] } },
+      "జగిత్యాల": { "జగిత్యాల": { "జగిత్యాల": ["జగిత్యాల", "కోరుట్ల", "మెట్‌పల్లి", "ధర్మపురి"] } },
+      "పెద్దపల్లి": { "పెద్దపల్లి": { "పెద్దపల్లి": ["పెద్దపల్లి", "గోదావరిఖని", "మంథని"] } },
+      "ఖమ్మం": { "ఖమ్మం": { "ఖమ్మం అర్బన్": ["ఖమ్మం", "కూసుమంచి", "మధిర"] } },
+      "నల్గొండ": { "నల్గొండ": { "నల్గొండ": ["నల్గొండ", "మిర్యాలగూడ", "హాలియా"] } },
+      "సూర్యాపేట": { "సూర్యాపేట": { "సూర్యాపేట": ["సూర్యాపేట", "కోదాడ"] } },
+      "మహబూబ్‌నగర్": { "మహబూబ్‌నగర్": { "మహబూబ్‌నగర్": ["మహబూబ్‌నగర్", "జడ్చర్ల"] } },
+      "ఆదిలాబాద్": { "ఆదిలాబాద్": { "ఆదిలాబాద్": ["ఆదిలాబాద్"] } },
+      "నిర్మల్": { "నిర్మల్": { "నిర్మల్": ["నిర్మల్"] } },
+      "మంచిర్యాల": { "మంచిర్యాల": { "మంచిర్యాల": ["మంచిర్యాల"] } },
+      "కొమరంభీం ఆసిఫాబాద్": { "ఆసిఫాబాద్": { "ఆసిఫాబాద్": ["ఆసిఫాబాద్", "కాగజ్‌నగర్"] } },
+      "జయశంకర్ భూపాలపల్లి": { "భూపాలపల్లి": { "భూపాలపల్లి": ["భూపాలపల్లి"] } },
+      "ములుగు": { "ములుగు": { "ములుగు": ["ములుగు"] } },
+      "మహబూబాబాద్": { "మహబూబాబాద్": { "మహబూబాబాద్": ["మహబూబాబాద్"] } },
+      "జనగామ": { "జనగామ": { "జనగామ": ["జనగామ"] } },
+      "యాదాద్రి భువనగిరి": { "భువనగిరి": { "భువనగిరి": ["భువనగిరి", "యాదగిరిగుట్ట"] } },
+      "సంగారెడ్డి": { "సంగారెడ్డి": { "సంగారెడ్డి": ["సంగారెడ్డి", "పటాన్‌చెరు", "జహీరాబాద్"] } },
+      "మెదక్": { "మెదక్": { "మెదక్": ["మెదక్", "తూప్రాన్"] } },
+      "వికారాబాద్": { "వికారాబాద్": { "వికారాబాద్": ["వికారాబాద్", "తాండూర్"] } },
+      "నాగర్‌కర్నూల్": { "నాగర్‌కర్నూల్": { "నాగర్‌కర్నూల్": ["నాగర్‌కర్నూల్"] } },
+      "వనపర్తి": { "వనపర్తి": { "వనపర్తి": ["వనపర్తి"] } },
+      "జోగులాంబ గద్వాల": { "గద్వాల": { "గద్వాల": ["గద్వాల"] } },
+      "నారాయణపేట": { "నారాయణపేట": { "నారాయణపేట": ["నారాయణపేట"] } },
+      "భద్రాద్రి కొత్తగూడెం": { "కొత్తగూడెం": { "కొత్తగూడెం": ["కొత్తగూడెం", "భద్రాచలం"] } }
+    };
+
+    let currentReporter = JSON.parse(localStorage.getItem('lg_reporter_session') || 'null');
+    let selectedPhotoFile = null;
+
+    function timeAgo(dateString) {
+      if (!dateString) return 'ఇప్పుడే';
+      const diffSec = Math.floor((new Date() - new Date(dateString)) / 1000);
+      if (diffSec < 60) return 'ఇప్పుడే (Just now)';
+      const diffMin = Math.floor(diffSec / 60);
+      if (diffMin < 60) return `${diffMin} నిమిషాల క్రితం`;
+      const diffHr = Math.floor(diffMin / 60);
+      if (diffHr < 24) return `${diffHr} గంటల క్రితం`;
+      return `${Math.floor(diffHr / 24)} రోజుల క్రితం`;
+    }
+
+    function calcPoints(status, views) {
+      if (status !== 'approved') return 0;
+      return 10 + Math.floor((views || 0) / 10);
+    }
+
+    function initRegDistricts() {
+      const regDistSel = document.getElementById('regDistrict');
+      Object.keys(telanganaData).forEach(d => regDistSel.add(new Option(d, d)));
+      populateRegConstituency();
+    }
+    function populateRegConstituency() {
+      const d = document.getElementById('regDistrict').value;
+      const cSel = document.getElementById('regConstituency');
+      cSel.innerHTML = '';
+      if (d && telanganaData[d]) Object.keys(telanganaData[d]).forEach(c => cSel.add(new Option(c, c)));
+      populateRegMandal();
+    }
+    function populateRegMandal() {
+      const d = document.getElementById('regDistrict').value;
+      const c = document.getElementById('regConstituency').value;
+      const mSel = document.getElementById('regMandal');
+      mSel.innerHTML = '';
+      if (d && c && telanganaData[d][c]) Object.keys(telanganaData[d][c]).forEach(m => mSel.add(new Option(m, m)));
+      populateRegVillage();
+    }
+    function populateRegVillage() {
+      const d = document.getElementById('regDistrict').value;
+      const c = document.getElementById('regConstituency').value;
+      const m = document.getElementById('regMandal').value;
+      const vSel = document.getElementById('regVillage');
+      vSel.innerHTML = '';
+      if (d && c && m && telanganaData[d][c][m]) telanganaData[d][c][m].forEach(v => vSel.add(new Option(v, v)));
+    }
+
+    function switchRepAuth(mode) {
+      document.getElementById('tabLoginBtn').classList.toggle('active', mode === 'login');
+      document.getElementById('tabRegBtn').classList.toggle('active', mode === 'register');
+      document.getElementById('repLoginForm').style.display = mode === 'login' ? 'block' : 'none';
+      document.getElementById('repRegisterForm').style.display = mode === 'register' ? 'block' : 'none';
+    }
+
+    function togglePaperNameField() {
+      document.getElementById('paperNameWrap').style.display = document.getElementById('regType').value === 'paper' ? 'block' : 'none';
+    }
+
+    async function registerReporter() {
+      const type = document.getElementById('regType').value;
+      const paperName = document.getElementById('regPaperName').value.trim();
+      const name = document.getElementById('regName').value.trim();
+      const phone = document.getElementById('regPhone').value.trim();
+      const district = document.getElementById('regDistrict').value;
+      const constituency = document.getElementById('regConstituency').value;
+      const mandal = document.getElementById('regMandal').value;
+      const village = document.getElementById('regVillage').value;
+
+      if (!name || phone.length < 10) { alert('పూర్తి పేరు మరియు 10 అంకెల మొబైల్ నంబర్ ఎంటర్ చేయండి.'); return; }
+      if (type === 'paper' && !paperName) { alert('న్యూస్ పేపర్ పేరు రాయండి.'); return; }
+
+      const btn = document.getElementById('regSubmitBtn');
+      btn.disabled = true; btn.textContent = 'ID తయారవుతోంది...';
+
+      const randNum = Math.floor(1000 + Math.random() * 9000);
+      const repCode = type === 'paper' ? `LG-PPR-${randNum}` : `LG-REP-${randNum}`;
+      const password = `LG${Math.floor(1000 + Math.random() * 9000)}`;
+
+      const { error } = await db.from('reporters').insert([{
+        reporter_code: repCode, password, name, phone, reporter_type: type,
+        paper_name: paperName, district, constituency, mandal, village, points: 0
+      }]);
+
+      btn.disabled = false; btn.textContent = 'రిజిస్టర్ చేసి ID & పాస్‌వర్డ్ పొందండి ✓';
+      if (error) { alert('రిజిస్ట్రేషన్ లోపం: ' + error.message); return; }
+
+      document.getElementById('regCredResult').innerHTML = `
+        <div class="cred-box">
+          <strong>🎉 మీ రిపోర్టర్ అకౌంట్ సిద్ధమైంది! స్క్రీన్‌షాట్ తీసుకోండి:</strong><br/>
+          • <b>రిపోర్టర్ ID:</b> <span style="font-size:15px;color:#b91c1c;">${repCode}</span><br/>
+          • <b>పాస్‌వర్డ్:</b> <span style="font-size:15px;color:#b91c1c;">${password}</span><br/>
+          <button class="btn-primary" style="margin-top:8px;background:#065f46;" onclick="autoFillAndLogin('${repCode}','${password}')">ఇప్పుడే లాగిన్ అవ్వండి ➔</button>
+        </div>`;
+    }
+
+    function autoFillAndLogin(id, pass) {
+      document.getElementById('loginRepId').value = id;
+      document.getElementById('loginRepPass').value = pass;
+      loginReporter();
+    }
+
+    async function loginReporter() {
+      const repId = document.getElementById('loginRepId').value.trim().toUpperCase();
+      const pass = document.getElementById('loginRepPass').value.trim();
+      if (!repId || !pass) { alert('రిపోర్టర్ ID మరియు పాస్‌వర్డ్ ఎంటర్ చేయండి.'); return; }
+
+      const { data, error } = await db.from('reporters').select('*').eq('reporter_code', repId).eq('password', pass).single();
+      if (error || !data) { alert('తప్పు రిపోర్టర్ ID లేదా పాస్‌వర్డ్!'); return; }
+
+      currentReporter = data;
+      localStorage.setItem('lg_reporter_session', JSON.stringify(data));
+      renderReporterDashboard();
+    }
+
+    function logoutReporter() {
+      currentReporter = null;
+      localStorage.removeItem('lg_reporter_session');
+      document.getElementById('repAuthView').style.display = 'block';
+      document.getElementById('repDashView').style.display = 'none';
+    }
+
+    async function renderReporterDashboard() {
+      if (!currentReporter) return;
+      document.getElementById('repAuthView').style.display = 'none';
+      document.getElementById('repDashView').style.display = 'block';
+
+      const isPaper = currentReporter.reporter_type === 'paper';
+      const badge = document.getElementById('dashBadge');
+      badge.textContent = isPaper ? `📰 న్యూస్ పేపర్ రిపోర్టర్ (${currentReporter.paper_name})` : '✍️ L & G లోకల్ రిపోర్టర్';
+      badge.className = isPaper ? 'rep-badge paper' : 'rep-badge';
+
+      document.getElementById('dashName').textContent = currentReporter.name;
+      document.getElementById('dashIdText').textContent = `ID: ${currentReporter.reporter_code}`;
+      document.getElementById('dashLocText').textContent = `📍 ${currentReporter.village}, ${currentReporter.mandal}, ${currentReporter.district}`;
+
+      if (isPaper) {
+        document.getElementById('postFormHeading').textContent = '📰 పేపర్ కటింగ్ & వార్త అప్‌లోడ్ చేయండి';
+        document.getElementById('photoDropLabel').textContent = 'ఇక్కడ నొక్కి పేపర్ కటింగ్ ఫోటో సెలెక్ట్ చేయండి';
+        document.getElementById('postCatWrap').style.display = 'none';
+      } else {
+        document.getElementById('postFormHeading').textContent = '📸 కొత్త వార్త & ఫోటో పోస్ట్ చేయండి';
+        document.getElementById('photoDropLabel').textContent = 'ఇక్కడ నొక్కి వార్త ఫోటో సెలెక్ట్ చేయండి';
+        document.getElementById('postCatWrap').style.display = 'block';
+      }
+      await loadReporterPosts();
+    }
+
+    function previewPostImage(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      selectedPhotoFile = file;
+      const preview = document.getElementById('photoPreview');
+      preview.src = URL.createObjectURL(file);
+      preview.style.display = 'inline-block';
+    }
+
+    async function submitReporterPost() {
+      if (!currentReporter) return;
+      const title = document.getElementById('postTitle').value.trim();
+      const matter = document.getElementById('postMatter').value.trim();
+      const isBreaking = document.getElementById('isBreakingCheck').checked;
+      const category = currentReporter.reporter_type === 'paper' ? 'paper' : document.getElementById('postCategory').value;
+
+      if (!selectedPhotoFile) { alert('ముందుగా ఫోటో లేదా పేపర్ కటింగ్ సెలెక్ట్ చేయండి.'); return; }
+      if (!title || !matter) { alert('హెడ్‌లైన్ మరియు పూర్తి మ్యాటర్ రాయండి.'); return; }
+
+      const btn = document.getElementById('submitPostBtn');
+      btn.disabled = true; btn.textContent = 'ఫోటో అప్‌లోడ్ అవుతోంది...';
+
+      const ext = selectedPhotoFile.name.split('.').pop() || 'jpg';
+      const fileName = `${currentReporter.reporter_code}_${Date.now()}.${ext}`;
+      const { error: upErr } = await db.storage.from('news-images').upload(fileName, selectedPhotoFile);
+
+      if (upErr) {
+        btn.disabled = false; btn.textContent = 'అప్రూవల్ కోసం సబ్మిట్ చేయండి 📤';
+        alert('ఫోటో అప్‌లోడ్ లోపం: ' + upErr.message); return;
+      }
+
+      const { data: pubUrlData } = db.storage.from('news-images').getPublicUrl(fileName);
+
+      const { error: insErr } = await db.from('news_posts').insert([{
+        reporter_code: currentReporter.reporter_code,
+        reporter_name: currentReporter.name,
+        reporter_type: currentReporter.reporter_type,
+        paper_name: currentReporter.paper_name || '',
+        district: currentReporter.district,
+        constituency: currentReporter.constituency,
+        mandal: currentReporter.mandal,
+        village: currentReporter.village,
+        category: category,
+        title: title,
+        full_text: matter,
+        img_url: pubUrlData.publicUrl,
+        status: 'pending',
+        is_breaking: isBreaking,
+        breaking_approved: false,
+        views: 0,
+        earned_points: 0
+      }]);
+
+      btn.disabled = false; btn.textContent = 'అప్రూవల్ కోసం సబ్మిట్ చేయండి 📤';
+      if (insErr) { alert('పోస్ట్ సబ్మిట్ లోపం: ' + insErr.message); return; }
+
+      alert('✅ మీ పోస్ట్ విజయవంతంగా సబ్మిట్ అయింది! అడ్మిన్ అప్రూవల్ అయిన వెంటనే లైవ్ అవుతుంది.');
+      document.getElementById('postTitle').value = '';
+      document.getElementById('postMatter').value = '';
+      document.getElementById('isBreakingCheck').checked = false;
+      document.getElementById('photoPreview').style.display = 'none';
+      selectedPhotoFile = null;
+      await loadReporterPosts();
+    }
+
+    async function loadReporterPosts() {
+      if (!currentReporter) return;
+      const { data } = await db.from('news_posts').select('*').eq('reporter_code', currentReporter.reporter_code).order('created_at', { ascending: false });
+      if (!data) return;
+
+      let totalViews = 0, totalPoints = 0;
+      data.forEach(p => { totalViews += (p.views || 0); totalPoints += calcPoints(p.status, p.views); });
+
+      document.getElementById('dashPostsCount').textContent = data.length;
+      document.getElementById('dashViewsCount').textContent = totalViews;
+      document.getElementById('dashPointsCount').textContent = `${totalPoints} ⭐`;
+
+      const listEl = document.getElementById('myPostsList');
+      if (data.length === 0) {
+        listEl.innerHTML = '<p style="font-size:13px;color:#64748b;text-align:center;">మీరు ఇంకా ఏ పోస్టులు చేయలేదు.</p>';
+        return;
+      }
+
+      listEl.innerHTML = data.map(p => {
+        let statusHtml = `<span class="status-pill status-pending">⏳ అప్రూవల్ కోసం వేచి ఉంది</span>`;
+        let liveTimeHtml = `సబ్మిట్: ${timeAgo(p.created_at)}`;
+        if (p.status === 'approved') {
+          statusHtml = `<span class="status-pill status-approved">✅ Approved ${p.breaking_approved ? '(🚨 Breaking Live)' : ''}</span>`;
+          liveTimeHtml = `🕒 పబ్లిష్ అయి: ${timeAgo(p.approved_at || p.created_at)}`;
+        } else if (p.status === 'rejected') {
+          statusHtml = `<span class="status-pill status-rejected">❌ తిరస్కరించబడింది</span>`;
+        }
+        const pts = calcPoints(p.status, p.views);
+        return `
+          <div style="border:1px solid #e2e8f0;border-radius:10px;padding:10px;background:#f8fafc;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              ${statusHtml}
+              <span style="font-size:11px;color:#64748b;">${liveTimeHtml}</span>
+            </div>
+            <div style="display:flex;gap:10px;align-items:center;">
+              <img src="${p.img_url}" style="width:68px;height:68px;object-fit:cover;border-radius:8px;flex-shrink:0;" />
+              <div>
+                <div style="font-weight:800;font-size:13.5px;margin-bottom:4px;">${p.title}</div>
+                <div style="font-size:12px;font-weight:700;color:#0f172a;">
+                  👁️ ${p.views || 0} వ్యూస్ &nbsp;|&nbsp; <span style="color:#b45309;">⭐ +${pts} పాయింట్స్</span>
+                </div>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    initRegDistricts();
+    if (currentReporter) renderReporterDashboard();
+  </script>
+</body>
+</html>
