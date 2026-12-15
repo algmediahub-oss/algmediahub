@@ -1,1 +1,1115 @@
 
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>L & G — Local & Global News | algmediahub.com</title>
+  <meta name="description" content="L & G (Local & Global) - తెలంగాణ 33 జిల్లాలు, నియోజకవర్గాలు, మండలాలు, గ్రామాల తాజా వార్తలు మరియు డైలీ మార్కెట్ రేట్లు." />
+  <meta name="theme-color" content="#b91c1c" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #c81e1e;
+      --primary-dark: #9b1c1c;
+      --secondary: #0f172a;
+      --accent: #f59e0b;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --green: #15803d;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Noto Sans Telugu', 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      padding-bottom: 76px;
+      line-height: 1.5;
+    }
+
+    /* Top App Header */
+    .app-header {
+      background: linear-gradient(135deg, #b91c1c 0%, #7f1d1d 100%);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.18);
+    }
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-logo {
+      background: #fff;
+      color: #b91c1c;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 18px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      letter-spacing: -0.5px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    .brand-text h1 {
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+    .brand-text span {
+      font-size: 11px;
+      opacity: 0.9;
+      display: block;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .live-badge {
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.35);
+      padding: 4px 9px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      background: #4ade80;
+      border-radius: 50%;
+      animation: pulse 1.4s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.3); }
+    }
+
+    /* Breaking News Ticker */
+    .ticker-bar {
+      background: #0f172a;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      height: 34px;
+      overflow: hidden;
+      font-size: 13px;
+    }
+    .ticker-label {
+      background: #f59e0b;
+      color: #0f172a;
+      font-weight: 800;
+      padding: 0 10px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      white-space: nowrap;
+      font-size: 12px;
+      z-index: 2;
+    }
+    .ticker-wrap {
+      flex: 1;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .ticker-move {
+      display: inline-block;
+      padding-left: 100%;
+      animation: marquee 28s linear infinite;
+    }
+    .ticker-move span {
+      margin-right: 40px;
+    }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* Container */
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 12px;
+    }
+
+    /* 4-Level Telangana Location Card */
+    .location-card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 2px 8px rgba(15,23,42,0.06);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .location-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .location-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .reset-btn {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: none;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .location-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .select-group label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+    .select-group select, .select-group input {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      outline: none;
+    }
+    .select-group select:focus, .select-group input:focus {
+      border-color: var(--primary);
+      background: #fff;
+    }
+    .active-location-banner {
+      margin-top: 10px;
+      background: #fef2f2;
+      border: 1px dashed #fca5a5;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #991b1b;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Category Tabs */
+    .tabs-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .tabs-scroll::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(200,30,30,0.28);
+    }
+
+    /* Daily Market Rates Strip */
+    .rates-card {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #fff;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 12px rgba(15,23,42,0.14);
+    }
+    .rates-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 12px;
+    }
+    .rates-top strong { color: #fbbf24; font-size: 13px; }
+    .rates-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .rate-box {
+      background: rgba(255,255,255,0.08);
+      border-radius: 9px;
+      padding: 8px;
+      text-align: center;
+    }
+    .rate-box .r-name { font-size: 11px; color: #cbd5e1; }
+    .rate-box .r-val { font-size: 14px; font-weight: 800; color: #4ade80; margin-top: 2px; }
+
+    /* News Cards */
+    .news-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .news-card {
+      background: var(--card);
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .news-img-wrap {
+      position: relative;
+      height: 190px;
+      background: #cbd5e1;
+    }
+    .news-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .news-loc-tag {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(15,23,42,0.88);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      backdrop-filter: blur(4px);
+    }
+    .news-cat-tag {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+    .news-body {
+      padding: 13px 14px;
+    }
+    .news-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 6px;
+      line-height: 1.38;
+      cursor: pointer;
+    }
+    .news-excerpt {
+      font-size: 13.5px;
+      color: #475569;
+      margin-bottom: 12px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .news-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .news-btns {
+      display: flex;
+      gap: 8px;
+    }
+    .btn-read {
+      background: #f1f5f9;
+      color: var(--text);
+      border: none;
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-wa {
+      background: #16a34a;
+      color: #fff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+    }
+
+    /* Citizen Reporter Banner */
+    .reporter-box {
+      margin-top: 18px;
+      background: #fffbeb;
+      border: 1.5px solid #fcd34d;
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+    }
+    .reporter-box h3 { font-size: 15px; font-weight: 800; color: #92400e; margin-bottom: 4px; }
+    .reporter-box p { font-size: 12.5px; color: #78350f; margin-bottom: 10px; }
+    .reporter-btn {
+      display: inline-block;
+      background: #b91c1c;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 9px 18px;
+      border-radius: 8px;
+    }
+
+    /* Full Article Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15,23,42,0.72);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 200;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-sheet {
+      background: #fff;
+      width: 100%;
+      max-width: 720px;
+      max-height: 90vh;
+      border-radius: 18px 18px 0 0;
+      overflow-y: auto;
+      padding: 16px;
+      animation: slideUp 0.25s ease-out;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+    .modal-close {
+      background: #e2e8f0;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 18px;
+      font-weight: 800;
+      float: right;
+      cursor: pointer;
+    }
+    .modal-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin: 10px 0;
+    }
+    .modal-full-text {
+      font-size: 15px;
+      line-height: 1.75;
+      color: #1e293b;
+      margin-top: 10px;
+      white-space: pre-line;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      height: 62px;
+      z-index: 150;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
+    }
+    .nav-item {
+      border: none;
+      background: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      gap: 2px;
+    }
+    .nav-item.active { color: var(--primary); }
+    .nav-icon { font-size: 18px; }
+  </style>
+</head>
+<body>
+
+  <!-- Top App Header -->
+  <header class="app-header">
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-logo">L &amp; G</div>
+        <div class="brand-text">
+          <h1>L &amp; G న్యూస్ హబ్</h1>
+          <span>Local &amp; Global • algmediahub.com</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="live-badge"><span class="live-dot"></span> LIVE</div>
+      </div>
+    </div>
+
+    <!-- Breaking News Ticker -->
+    <div class="ticker-bar">
+      <div class="ticker-label">బ్రేకింగ్ న్యూస్</div>
+      <div class="ticker-wrap">
+        <div class="ticker-move">
+          <span>🔴 తెలంగాణలోని 33 జిల్లాల తాజా గ్రామ, మండల వార్తలు ఇప్పుడు మీ L &amp; G యాప్‌లో అందుబాటులో ఉన్నాయి.</span>
+          <span>🐔 నేటి తాజా చికెన్ మరియు మార్కెట్ ధరల వివరాలు క్రింద చూడండి.</span>
+          <span>📢 మీ వ్యాపార ప్రకటనలు మరియు గ్రామ వార్తల కోసం మా ప్రతినిధులను సంప్రదించండి.</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- 4-Level Telangana Location Filter -->
+    <section class="location-card" id="locationSection">
+      <div class="location-header">
+        <div class="location-title">📍 మీ ప్రాంతం ఎంచుకోండి (తెలంగాణ)</div>
+        <button class="reset-btn" onclick="resetLocation()">అన్నీ చూపించు</button>
+      </div>
+
+      <div class="location-grid">
+        <div class="select-group">
+          <label>1. జిల్లా (District - 33)</label>
+          <select id="districtSelect" onchange="onDistrictChange()">
+            <option value="">-- అన్ని జిల్లాలు --</option>
+          </select>
+        </div>
+
+        <div class="select-group">
+          <label>2. నియోజకవర్గం (Constituency)</label>
+          <select id="constituencySelect" onchange="onConstituencyChange()">
+            <option value="">-- నియోజకవర్గం --</option>
+          </select>
+        </div>
+
+        <div class="select-group">
+          <label>3. మండలం (Mandal)</label>
+          <select id="mandalSelect" onchange="onMandalChange()">
+            <option value="">-- మండలం --</option>
+          </select>
+        </div>
+
+        <div class="select-group">
+          <label>4. గ్రామం (Village)</label>
+          <select id="villageSelect" onchange="onVillageChange()">
+            <option value="">-- గ్రామం --</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="select-group" style="margin-top:8px;">
+        <input type="text" id="villageSearch" placeholder="🔍 గ్రామం లేదా మండలం పేరు టైప్ చేసి వెతకండి..." oninput="renderNews()" />
+      </div>
+
+      <div class="active-location-banner" id="activeLocBanner">
+        <span>ప్రస్తుతం: తెలంగాణ — అన్ని జిల్లాల వార్తలు</span>
+        <span>33 జిల్లాలు</span>
+      </div>
+    </section>
+
+    <!-- Category Tabs -->
+    <div class="tabs-scroll" id="categoryTabs">
+      <button class="tab-btn active" onclick="setCategory('all', this)">అన్నీ (All)</button>
+      <button class="tab-btn" onclick="setCategory('local', this)">నా గ్రామం / లోకల్</button>
+      <button class="tab-btn" onclick="setCategory('state', this)">తెలంగాణ &amp; జాతీయం</button>
+      <button class="tab-btn" onclick="setCategory('global', this)">గ్లోబల్ &amp; గల్ఫ్</button>
+      <button class="tab-btn" onclick="setCategory('rates', this)">మార్కెట్ రేట్లు</button>
+    </div>
+
+    <!-- Daily Market Rates -->
+    <section class="rates-card" id="ratesSection">
+      <div class="rates-top">
+        <strong>📊 నేటి మార్కెట్ ధరలు (Daily Rates)</strong>
+        <span id="todayDateText">15 డిసెంబర్ 2026</span>
+      </div>
+      <div class="rates-grid">
+        <div class="rate-box">
+          <div class="r-name">స్కిన్‌లెస్ చికెన్</div>
+          <div class="r-val">₹220 / kg</div>
+        </div>
+        <div class="rate-box">
+          <div class="r-name">బంగారం (24K)</div>
+          <div class="r-val">₹7,850 / g</div>
+        </div>
+        <div class="rate-box">
+          <div class="r-name">వెండి (Silver)</div>
+          <div class="r-val">₹94 / g</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- News Feed -->
+    <section class="news-list" id="newsFeed"></section>
+
+    <!-- Citizen Reporter & Ads Box -->
+    <section class="reporter-box">
+      <h3>✍️ మీ ఊరి వార్తను మాకు పంపండి!</h3>
+      <p>మీ గ్రామంలో జరిగే విశేషాలు, సమస్యలు లేదా మీ షాపు ప్రకటనల (Ads) కోసం నేరుగా WhatsApp చేయండి.</p>
+      <a class="reporter-btn" href="https://wa.me/?text=నమస్కారం%20L%20%26%20G%20న్యూస్%20హబ్!%20మా%20గ్రామ%20వార్త%20/%20యాడ్%20వివరాలు:" target="_blank">📲 WhatsApp ద్వారా పంపండి</a>
+    </section>
+
+  </main>
+
+  <!-- Full Article Modal -->
+  <div class="modal-overlay" id="articleModal" onclick="closeModal(event)">
+    <div class="modal-sheet" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <span id="modalLoc" style="font-size:12px;font-weight:700;color:#b91c1c;"></span>
+      <h2 id="modalTitle" style="font-size:20px;font-weight:800;margin-top:6px;line-height:1.35;"></h2>
+      <div id="modalTime" style="font-size:12px;color:#64748b;margin-top:4px;"></div>
+      <img id="modalImg" class="modal-img" src="" alt="News Image" />
+      <div id="modalBody" class="modal-full-text"></div>
+      <div style="margin-top:16px;display:flex;gap:10px;">
+        <a id="modalWaShare" class="btn-wa" style="flex:1;justify-content:center;padding:11px;font-size:14px;" target="_blank">📲 WhatsApp లో షేర్ చేయండి</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation Bar -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" onclick="scrollToTopSection('all', this)">
+      <span class="nav-icon">🏠</span>
+      <span>హోమ్</span>
+    </button>
+    <button class="nav-item" onclick="scrollToLocation(this)">
+      <span class="nav-icon">📍</span>
+      <span>నా గ్రామం</span>
+    </button>
+    <button class="nav-item" onclick="scrollToRates(this)">
+      <span class="nav-icon">📈</span>
+      <span>రేట్లు</span>
+    </button>
+    <button class="nav-item" onclick="scrollToTopSection('global', this)">
+      <span class="nav-icon">🌍</span>
+      <span>గ్లోబల్</span>
+    </button>
+  </nav>
+
+  <script>
+    // తెలంగాణ 33 జిల్లాలు, నియోజకవర్గాలు, మండలాలు & గ్రామాల డేటా
+    const telanganaData = {
+      "రాజన్న సిరిసిల్ల": {
+        "సిరిసిల్ల": {
+          "గంభీరావుపేట": ["గంభీరావుపేట", "నర్మాల", "లింగన్నపేట", "సముద్రలింగాపూర్", "మల్లుపల్లి", "కొత్తపల్లి", "దమ్మన్నపేట", "ముచ్చర్ల"],
+          "ముస్తాబాద్": ["ముస్తాబాద్", "ఆవునూర్", "గూడెం", "పోతుగల్", "మద్దికుంట", "నామాపూర్"],
+          "ఎల్లారెడ్డిపేట": ["ఎల్లారెడ్డిపేట", "బొప్పాపూర్", "రాచర్ల గొల్లపల్లి", "అల్మాస్‌పూర్", "నారాయణపూర్"],
+          "తంగళ్లపల్లి": ["తంగళ్లపల్లి", "నేరెళ్ల", "మండెపల్లి", "జిల్లెల్ల", "బద్దెనపల్లి"],
+          "వీర్నపల్లి": ["వీర్నపల్లి", "కంచర్ల", "వనపర్తి", "మద్దిమల్ల"]
+        },
+        "వేములవాడ": {
+          "వేములవాడ": ["వేములవాడ", "తిప్పాపూర్", "నాంపల్లి", "శాత్రాజ్‌పల్లి", "అగ్రహారం"],
+          "వేములవాడ రూరల్": ["మర్రిపల్లి", "చెక్కపల్లి", "హన్మాజీపేట", "బొల్లారం"],
+          "చందుర్తి": ["చందుర్తి", "మూడపల్లి", "రుద్రంగి", "లింగంపేట"],
+          "కోనరావుపేట": ["కోనరావుపేట", "నిజామాబాద్", "మల్కపేట", "బావుసాయిపేట"],
+          "బోయినపల్లి": ["బోయినపల్లి", "కొదురుపాక", "విలాసాగర్", "మల్లాపూర్"]
+        }
+      },
+      "కరీంనగర్": {
+        "కరీంనగర్": {
+          "కరీంనగర్ రూరల్": ["బొమ్మకల్", "దుర్శేడ్", "చామనపల్లి", "ముగ్దుంపూర్"],
+          "కొత్తపల్లి": ["కొత్తపల్లి", "రేకుర్తి", "చింతకుంట", "ఎలగందల్"]
+        },
+        "చొప్పదండి": {
+          "చొప్పదండి": ["చొప్పదండి", "అర్నకొండ", "రుక్మాపూర్", "కొలిమికుంట"],
+          "గంగాధర": ["గంగాధర", "కురిక్యాల", "బూరుగుపల్లి", "మధురానగర్"],
+          "రామడుగు": ["రామడుగు", "వెదిర", "గోపాలరావుపేట", "కొక్కెరకుంట"]
+        },
+        "మానకొండూర్": {
+          "మానకొండూర్": ["మానకొండూర్", "శంషాబాద్", "ఊటూర్", "చెంజర్ల"],
+          "తిమ్మాపూర్": ["తిమ్మాపూర్", "అలుగునూర్", "నుస్తులాపూర్", "మన్నెంపల్లి"]
+        },
+        "హుజూరాబాద్": {
+          "హుజూరాబాద్": ["హుజూరాబాద్", "బోర్నపల్లి", "చెల్పూర్", "సింగాపూర్"],
+          "జమ్మికుంట": ["జమ్మికుంట", "వావిలాల", "తనుగుల", "మడిపల్లి"]
+        }
+      },
+      "కామారెడ్డి": {
+        "కామారెడ్డి": {
+          "కామారెడ్డి": ["కామారెడ్డి", "దేవునిపల్లి", "అడ్లూర్", "టెక్రియాల్"],
+          "దోమకొండ": ["దోమకొండ", "అంచనూర్", "సంగమేశ్వర్", "ముత్యంపేట"],
+          "బీబీపేట": ["బీబీపేట", "ఇస్సానగర్", "తుజాల్‌పూర్", "యాడారం"],
+          "భిక్కనూర్": ["భిక్కనూర్", "జంగంపల్లి", "బస్వాపూర్", "రామేశ్వర్‌పల్లి"]
+        },
+        "ఎల్లారెడ్డి": {
+          "ఎల్లారెడ్డి": ["ఎల్లారెడ్డి", "వెల్లutla", "మత్తమాల", "కళ్యాణి"],
+          "లింగంపేట": ["లింగంపేట", "శెట్పల్లి", "మెంగారం", "పోతాయిపల్లి"],
+          "నాగిరెడ్డిపేట": ["నాగిరెడ్డిపేట", "గోపాల్‌పేట", "తాండూర్", "మాల్తుమ్మెద"]
+        },
+        "బాన్సువాడ": {
+          "బాన్సువాడ": ["బాన్సువాడ", "కోనాపూర్", "బోర్లం", "దేశాయిపేట"],
+          "బీర్కూర్": ["బీర్కూర్", "కిష్టాపూర్", "దామరంచ", "తిమ్మాపూర్"]
+        },
+        "జుక్కల్": {
+          "జుక్కల్": ["జుక్కల్", "కౌలాస్", "పెద్ద ఎడ్గి", "మద్నూర్"]
+        }
+      },
+      "హైదరాబాద్": {
+        "ఖైరతాబాద్": { "ఖైరతాబాద్": ["ఖైరతాబాద్", "సోమాజిగూడ", "బంజారాహిల్స్", "పంజాగుట్ట"] },
+        "జూబ్లీహిల్స్": { "షేక్‌పేట": ["జూబ్లీహిల్స్", "యూసుఫ్‌గూడ", "రహమత్‌నగర్", "బోరబండ"] },
+        "సికింద్రాబాద్": { "సికింద్రాబాద్": ["తార్నాక", "లాలాగూడ", "సీతాఫల్‌మండి", "మెట్టుగూడ"] },
+        "కూకట్‌పల్లి": { "కూకట్‌పల్లి": ["కూకట్‌పల్లి", "కెపిహెచ్‌బి", "మూసాపేట", "బాలానగర్"] }
+      },
+      "మేడ్చల్ మల్కాజిగిరి": {
+        "మేడ్చల్": { "మేడ్చల్": ["మేడ్చల్", "గుండ్లపోచంపల్లి", "అత్వెల్లి", "డబిల్‌పూర్"] },
+        "మల్కాజిగిరి": { "మల్కాజిగిరి": ["నేరేడ్‌మెట్", "అల్వాల్", "సఫిల్‌గూడ", "మౌలాలి"] },
+        "ఉప్పల్": { "ఉప్పల్": ["ఉప్పల్", "బోడుప్పల్", "పీర్జాదిగూడ", "నాచారం"] }
+      },
+      "రంగారెడ్డి": {
+        "ఎల్బీనగర్": { "సరూర్‌నగర్": ["ఎల్బీనగర్", "వనస్థలిపురం", "హయత్‌నగర్", "దిల్‌సుఖ్‌నగర్"] },
+        "శేరిలింగంపల్లి": { "శేరిలింగంపల్లి": ["గచ్చిబౌలి", "మాదాపూర్", "కొండాపూర్", "మియాపూర్"] },
+        "షాద్‌నగర్": { "ఫరూఖ్‌నగర్": ["షాద్‌నగర్", "కొత్తూర్", "నందిగామ", "కేశంపేట"] }
+      },
+      "వరంగల్": {
+        "వరంగల్ తూర్పు": { "వరంగల్": ["కాశీబుగ్గ", "కరీమాబాద్", "ఉర్సు", "రంగశాయిపేట"] },
+        "నర్సంపేట": { "నర్సంపేట": ["నర్సంపేట", "ఖానాపూర్", "దుగ్గొండి", "నల్లబెల్లి"] }
+      },
+      "హనుమకొండ": {
+        "వరంగల్ పశ్చిమ": { "హనుమకొండ": ["హనుమకొండ", "కాజీపేట", "సుబేదారి", "నక్కలగుట్ట"] },
+        "పరకాల": { "పరకాల": ["పరకాల", "ఆత్మకూర్", "శాయంపేట", "దామెర"] }
+      },
+      "నిజామాబాద్": {
+        "నిజామాబాద్ అర్బన్": { "నిజామాబాద్": ["వినాయక్ నగర్", "ఖలీల్‌వాడి", "సుభాష్ నగర్", "బోధన్ రోడ్"] },
+        "ఆర్మూర్": { "ఆర్మూర్": ["ఆర్మూర్", "మామిడిపల్లి", "పెర్కిట్", "నందిపేట"] },
+        "బోధన్": { "బోధన్": ["బోధన్", "రెంజల్", "ఎడపల్లి", "సాలూర"] }
+      },
+      "సిద్దిపేట": {
+        "సిద్దిపేట": {
+          "సిద్దిపేట అర్బన్": ["సిద్దిపేట", "నాసర్‌పుర", "ఇమాంబాద్", "మిట్టపల్లి"],
+          "నంగునూరు": ["నంగునూరు", "రాజగోపాల్‌పేట", "పాలమాకుల", "ఖాతా"]
+        },
+        "దుబ్బాక": {
+          "దుబ్బాక": ["దుబ్బాక", "చెల్లపూర్", "హబ్షీపూర్", "రఘోత్తంపల్లి"],
+          "మిరుదొడ్డి": ["మిరుదొడ్డి", "అక్బర్‌పేట", "భూంపల్లి", "అందె"]
+        },
+        "గజ్వేల్": { "గజ్వేల్": ["గజ్వేల్", "ప్రజ్ఞాపూర్", "ముట్రాజ్‌పల్లి", "కొండపాక"] }
+      },
+      "జగిత్యాల": {
+        "జగిత్యాల": { "జగిత్యాల": ["జగిత్యాల", "ధరూర్", "పొలాస", "రాయికల్"] },
+        "కోరుట్ల": { "కోరుట్ల": ["కోరుట్ల", "మెట్‌పల్లి", "ఇబ్రహీంపట్నం", "మల్లాపూర్"] },
+        "ధర్మపురి": { "ధర్మపురి": ["ధర్మపురి", "వెల్గటూర్", "గొల్లపల్లి", "పెగడపల్లి"] }
+      },
+      "పెద్దపల్లి": {
+        "పెద్దపల్లి": { "పెద్దపల్లి": ["పెద్దపల్లి", "సుల్తానాబాద్", "ఓదెల", "జూలపల్లి"] },
+        "రామగుండం": { "రామగుండం": ["గోదావరిఖని", "ఎన్టీపీసీ", "అంతర్గాం", "పాలకుర్తి"] },
+        "మంథని": { "మంథని": ["మంథని", "కమాన్‌పూర్", "ముత్తారం", "రామగిరి"] }
+      },
+      "ఖమ్మం": {
+        "ఖమ్మం": { "ఖమ్మం అర్బన్": ["ఖమ్మం", "ఖానాపురం", "రఘునాథపాలెం", "బోనకల్"] },
+        "పాలేరు": { "కూసుమంచి": ["కూసుమంచి", "నేలకొండపల్లి", "తిరుమలాయపాలెం", "ముదిగొండ"] },
+        "మధిర": { "మధిర": ["మధిర", "వైరా", "ఎర్రుపాలెం", "చింతకాని"] }
+      },
+      "నల్గొండ": {
+        "నల్గొండ": { "నల్గొండ": ["నల్గొండ", "తిప్పర్తి", "కనగల్", "మాడుగులపల్లి"] },
+        "మిర్యాలగూడ": { "మిర్యాలగూడ": ["మిర్యాలగూడ", "వేములపల్లి", "దామెరచర్ల", "అడవిదేవులపల్లి"] },
+        "నాగార్జున సాగర్": { "హాలియా": ["హాలియా", "నిడమనూరు", "పెద్దవూర", "త్రిపురారం"] }
+      },
+      "సూర్యాపేట": {
+        "సూర్యాపేట": { "సూర్యాపేట": ["సూర్యాపేట", "చివ్వెంల", "ఆత్మకూర్", "పెన్‌పహాడ్"] },
+        "కోదాడ": { "కోదాడ": ["కోదాడ", "హుజూర్‌నగర్", "నడిగూడెం", "మునగాల"] }
+      },
+      "మహబూబ్‌నగర్": {
+        "మహబూబ్‌నగర్": { "మహబూబ్‌నగర్": ["మహబూబ్‌నగర్", "హన్వాడ", "నవాబ్‌పేట", "భూత్పూర్"] },
+        "జడ్చర్ల": { "జడ్చర్ల": ["జడ్చర్ల", "బాదేపల్లి", "బాలానగర్", "మిడ్జిల్"] }
+      },
+      "ఆదిలాబాద్": {
+        "ఆదిలాబాద్": { "ఆదిలాబాద్": ["ఆదిలాబాద్", "మావల", "బేల", "జైనథ్"] },
+        "బోథ్": { "బోథ్": ["బోథ్", "ఇచ్చోడ", "నేరడిగొండ", "తలమడుగు"] }
+      },
+      "నిర్మల్": { "నిర్మల్": { "నిర్మల్": ["నిర్మల్", "సోన్", "దిలావర్‌పూర్", "లక్ష్మణచాంద"] } },
+      "మంచిర్యాల": { "మంచిర్యాల": { "మంచిర్యాల": ["మంచిర్యాల", "లక్సెట్టిపేట", "నస్పూర్", "హాజీపూర్"] } },
+      "కొమరంభీం ఆసిఫాబాద్": { "ఆసిఫాబాద్": { "ఆసిఫాబాద్": ["ఆసిఫాబాద్", "కాగజ్‌నగర్", "వాంకిడి", "కెరమెరి"] } },
+      "జయశంకర్ భూపాలపల్లి": { "భూపాలపల్లి": { "భూపాలపల్లి": ["భూపాలపల్లి", "గణపురం", "రేగొండ", "మొగుళ్లపల్లి"] } },
+      "ములుగు": { "ములుగు": { "ములుగు": ["ములుగు", "వెంకటాపూర్", "గోవిందరావుపేట", "తాడ్వాయి"] } },
+      "మహబూబాబాద్": { "మహబూబాబాద్": { "మహబూబాబాద్": ["మహబూబాబాద్", "కురవి", "కేసముద్రం", "తొర్రూర్"] } },
+      "జనగామ": { "జనగామ": { "జనగామ": ["జనగామ", "రఘునాథపల్లి", "లింగాలఘనపూర్", "స్టేషన్ ఘన్‌పూర్"] } },
+      "యాదాద్రి భువనగిరి": { "భువనగిరి": { "భువనగిరి": ["భువనగిరి", "బీబీనగర్", "ఆలేరు", "యాదగిరిగుట్ట"] } },
+      "సంగారెడ్డి": { "సంగారెడ్డి": { "సంగారెడ్డి": ["సంగారెడ్డి", "పటాన్‌చెరు", "జహీరాబాద్", "సదాశివపేట"] } },
+      "మెదక్": { "మెదక్": { "మెదక్": ["మెదక్", "పాపన్నపేట", "రామాయంపేట", "తూప్రాన్"] } },
+      "వికారాబాద్": { "వికారాబాద్": { "వికారాబాద్": ["వికారాబాద్", "తాండూర్", "పరిగి", "కొడంగల్"] } },
+      "నాగర్‌కర్నూల్": { "నాగర్‌కర్నూల్": { "నాగర్‌కర్నూల్": ["నాగర్‌కర్నూల్", "కల్వకుర్తి", "అచ్చంపేట", "కొల్లాపూర్"] } },
+      "వనపర్తి": { "వనపర్తి": { "వనపర్తి": ["వనపర్తి", "కొత్తకోట", "పెబ్బేరు", "గోపాల్‌పేట"] } },
+      "జోగులాంబ గద్వాల": { "గద్వాల": { "గద్వాల": ["గద్వాల", "అలంపూర్", "ఇటిక్యాల", "మల్దకల్"] } },
+      "నారాయణపేట": { "నారాయణపేట": { "నారాయణపేట": ["నారాయణపేట", "మక్తల్", "కోస్గి", "ఉట్కూర్"] } },
+      "భద్రాద్రి కొత్తగూడెం": { "కొత్తగూడెం": { "కొత్తగూడెం": ["కొత్తగూడెం", "పాల్వంచ", "భద్రాచలం", "ఇల్లందు"] } }
+    };
+
+    // Sample News Articles
+    const sampleNews = [
+      {
+        id: 1,
+        district: "రాజన్న సిరిసిల్ల",
+        constituency: "సిరిసిల్ల",
+        mandal: "గంభీరావుపేట",
+        village: "గంభీరావుపేట",
+        category: "local",
+        catLabel: "గ్రామ వార్త",
+        title: "గంభీరావుపేట మండల కేంద్రంలో నూతన డిజిటల్ సమాచార సేవలకు విశేష స్పందన",
+        excerpt: "గంభీరావుపేట మరియు పరిసర గ్రామాల ప్రజలకు ఎప్పటికప్పుడు తాజా వార్తలు, మార్కెట్ రేట్లు మరియు స్థానిక వ్యాపార సమాచారం అందించే L & G మీడియా హబ్ సేవలు ప్రారంభమయ్యాయి.",
+        fullText: "గంభీరావుపేట మండల కేంద్రంతో పాటు నర్మాల, లింగన్నపేట, సముద్రలింగాపూర్, మల్లుపల్లి గ్రామాల ప్రజలకు ఎప్పటికప్పుడు తాజా వార్తలు, ప్రభుత్వ పథకాల సమాచారం, మరియు డైలీ మార్కెట్ ధరలను నేరుగా మొబైల్‌లో అందించేందుకు L & G (Local & Global) న్యూస్ హబ్ అందుబాటులోకి వచ్చింది.\n\nస్థానిక వ్యాపారస్తులు తమ ఉత్పత్తులు మరియు ఆఫర్లను నేరుగా ప్రజలకు చేరవేసేందుకు ఇది ఎంతో ఉపయోగపడుతుందని గ్రామస్తులు హర్షం వ్యక్తం చేస్తున్నారు.",
+        img: "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=800&q=80",
+        time: "15 నిమిషాల క్రితం"
+      },
+      {
+        id: 2,
+        district: "రాజన్న సిరిసిల్ల",
+        constituency: "సిరిసిల్ల",
+        mandal: "గంభీరావుపేట",
+        village: "నర్మాల",
+        category: "local",
+        catLabel: "గ్రామ వార్త",
+        title: "నర్మాల ఎగువ మానేరు ప్రాజెక్టు వద్ద పర్యాటకుల సందడి — సాగునీటి విడుదలపై రైతుల ఆనందం",
+        excerpt: "నర్మాల గ్రామ పరిధిలోని ఎగువ మానేరు జలాశయం నిండుకుండలా మారడంతో చుట్టుపక్కల గ్రామాల రైతులు యాసంగి పంటల సాగుకు సన్నద్ధమవుతున్నారు.",
+        fullText: "రాజన్న సిరిసిల్ల జిల్లా గంభీరావుపేట మండలం నర్మాల గ్రామంలోని ఎగువ మానేరు ప్రాజెక్టు వద్ద జలకళ సంతరించుకుంది. ప్రాజెక్టులో పుష్కలంగా నీరు ఉండటంతో ఆయకట్టు రైతులు సంతోషం వ్యక్తం చేస్తున్నారు.\n\nవారాంతంలో చుట్టుపక్కల మండలాల నుండి సందర్శకులు పెద్ద ఎత్తున తరలివచ్చి ప్రకృతి అందాలను వీక్షిస్తున్నారు.",
+        img: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80",
+        time: "1 గంట క్రితం"
+      },
+      {
+        id: 3,
+        district: "రాజన్న సిరిసిల్ల",
+        constituency: "సిరిసిల్ల",
+        mandal: "గంభీరావుపేట",
+        village: "గంభీరావుపేట",
+        category: "rates",
+        catLabel: "మార్కెట్ రేట్లు",
+        title: "నేటి తాజా చికెన్ & మాంసం ధరల అప్‌డేట్ — రిటైల్ మార్కెట్ వివరాలు",
+        excerpt: "తెలంగాణ వ్యాప్తంగా నేటి బాయిలర్ చికెన్, స్కిన్‌లెస్ చికెన్ మరియు లైవ్ బర్డ్ ధరల తాజా వివరాలను ఇక్కడ తెలుసుకోండి.",
+        fullText: "నేటి మార్కెట్ ధరల ప్రకారం:\n• స్కిన్‌లెస్ చికెన్: ₹220 / కిలో\n• విత్ స్కిన్ చికెన్: ₹190 / కిలో\n• లైవ్ బర్డ్: ₹135 / కిలో\n\nప్రతిరోజూ ఉదయమే మీ ప్రాంతపు తాజా చికెన్ మరియు నిత్యావసర ధరల కోసం L & G న్యూస్ హబ్‌ను సందర్శించండి.",
+        img: "https://images.unsplash.com/photo-1587593810167-a84920ea0781?auto=format&fit=crop&w=800&q=80",
+        time: "2 గంటల క్రితం"
+      },
+      {
+        id: 4,
+        district: "కరీంనగర్",
+        constituency: "కరీంనగర్",
+        mandal: "కరీంనగర్ రూరల్",
+        village: "బొమ్మకల్",
+        category: "state",
+        catLabel: "తెలంగాణ",
+        title: "ఉమ్మడి కరీంనగర్ జిల్లాలో ధాన్యం కొనుగోలు కేంద్రాల వేగవంతం — రైతుల ఖాతాల్లోకి నేరుగా నగదు",
+        excerpt: "జిల్లాలోని అన్ని మండలాలు, గ్రామ స్థాయి కొనుగోలు కేంద్రాల్లో ధాన్యం తూకాలు వేగంగా జరుగుతున్నాయని అధికారులు తెలిపారు.",
+        fullText: "కరీంనగర్, రాజన్న సిరిసిల్ల, జగిత్యాల, పెద్దపల్లి జిల్లాల పరిధిలోని గ్రామాల్లో ఏర్పాటు చేసిన కొనుగోలు కేంద్రాల్లో రైతులకు ఎలాంటి ఇబ్బందులు కలగకుండా అధికారులు చర్యలు తీసుకుంటున్నారు. తూకం వేసిన 48 గంటల్లోనే రైతుల బ్యాంకు ఖాతాల్లో నగదు జమ అవుతోంది.",
+        img: "https://images.unsplash.com/photo-1574943320219-553eb213f72d?auto=format&fit=crop&w=800&q=80",
+        time: "3 గంటల క్రితం"
+      },
+      {
+        id: 5,
+        district: "హైదరాబాద్",
+        constituency: "శేరిలింగంపల్లి",
+        mandal: "శేరిలింగంపల్లి",
+        village: "గచ్చిబౌలి",
+        category: "global",
+        catLabel: "గ్లోబల్ & టెక్",
+        title: "గల్ఫ్ దేశాల్లోని తెలంగాణ ప్రవాసులకు శుభవార్త — హైదరాబాద్ నుండి దుబాయ్‌కు అదనపు విమాన సర్వీసులు",
+        excerpt: "దుబాయ్, షార్జా, అబుదాబి వెళ్లే ప్రయాణికుల రద్దీ దృష్ట్యా హైదరాబాద్ అంతర్జాతీయ విమానాశ్రయం నుండి కొత్త సర్వీసులు అందుబాటులోకి వచ్చాయి.",
+        fullText: "తెలంగాణ జిల్లాల నుండి గల్ఫ్ దేశాల్లో ఉపాధి పొందుతున్న ప్రవాస భారతీయులకు ప్రయాణ సౌలభ్యం పెరిగింది. హైదరాబాద్ నుండి దుబాయ్ మరియు ఇతర గల్ఫ్ నగరాలకు అదనపు విమాన సర్వీసులు నడపనున్నట్లు విమానయాన సంస్థలు ప్రకటించాయి.",
+        img: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=800&q=80",
+        time: "4 గంటల క్రితం"
+      }
+    ];
+
+    let currentCategory = 'all';
+
+    const districtSelect = document.getElementById('districtSelect');
+    const constituencySelect = document.getElementById('constituencySelect');
+    const mandalSelect = document.getElementById('mandalSelect');
+    const villageSelect = document.getElementById('villageSelect');
+
+    function initApp() {
+      // Populate 33 Districts
+      Object.keys(telanganaData).forEach(dist => {
+        const opt = document.createElement('option');
+        opt.value = dist;
+        opt.textContent = dist;
+        districtSelect.appendChild(opt);
+      });
+
+      // Load saved user location if exists
+      const saved = JSON.parse(localStorage.getItem('lg_user_location') || 'null');
+      if (saved && saved.district && telanganaData[saved.district]) {
+        districtSelect.value = saved.district;
+        onDistrictChange(false);
+        if (saved.constituency) {
+          constituencySelect.value = saved.constituency;
+          onConstituencyChange(false);
+        }
+        if (saved.mandal) {
+          mandalSelect.value = saved.mandal;
+          onMandalChange(false);
+        }
+        if (saved.village) {
+          villageSelect.value = saved.village;
+        }
+      }
+      updateBannerAndRender();
+    }
+
+    function onDistrictChange(save = true) {
+      const dist = districtSelect.value;
+      constituencySelect.innerHTML = '<option value="">-- నియోజకవర్గం --</option>';
+      mandalSelect.innerHTML = '<option value="">-- మండలం --</option>';
+      villageSelect.innerHTML = '<option value="">-- గ్రామం --</option>';
+
+      if (dist && telanganaData[dist]) {
+        Object.keys(telanganaData[dist]).forEach(con => {
+          const opt = document.createElement('option');
+          opt.value = con;
+          opt.textContent = con;
+          constituencySelect.appendChild(opt);
+        });
+      }
+      if (save) saveLocation();
+      updateBannerAndRender();
+    }
+
+    function onConstituencyChange(save = true) {
+      const dist = districtSelect.value;
+      const con = constituencySelect.value;
+      mandalSelect.innerHTML = '<option value="">-- మండలం --</option>';
+      villageSelect.innerHTML = '<option value="">-- గ్రామం --</option>';
+
+      if (dist && con && telanganaData[dist][con]) {
+        Object.keys(telanganaData[dist][con]).forEach(man => {
+          const opt = document.createElement('option');
+          opt.value = man;
+          opt.textContent = man;
+          mandalSelect.appendChild(opt);
+        });
+      }
+      if (save) saveLocation();
+      updateBannerAndRender();
+    }
+
+    function onMandalChange(save = true) {
+      const dist = districtSelect.value;
+      const con = constituencySelect.value;
+      const man = mandalSelect.value;
+      villageSelect.innerHTML = '<option value="">-- అన్ని గ్రామాలు --</option>';
+
+      if (dist && con && man && telanganaData[dist][con][man]) {
+        telanganaData[dist][con][man].forEach(vil => {
+          const opt = document.createElement('option');
+          opt.value = vil;
+          opt.textContent = vil;
+          villageSelect.appendChild(opt);
+        });
+      }
+      if (save) saveLocation();
+      updateBannerAndRender();
+    }
+
+    function onVillageChange() {
+      saveLocation();
+      updateBannerAndRender();
+    }
+
+    function saveLocation() {
+      localStorage.setItem('lg_user_location', JSON.stringify({
+        district: districtSelect.value,
+        constituency: constituencySelect.value,
+        mandal: mandalSelect.value,
+        village: villageSelect.value
+      }));
+    }
+
+    function resetLocation() {
+      districtSelect.value = "";
+      constituencySelect.innerHTML = '<option value="">-- నియోజకవర్గం --</option>';
+      mandalSelect.innerHTML = '<option value="">-- మండలం --</option>';
+      villageSelect.innerHTML = '<option value="">-- గ్రామం --</option>';
+      document.getElementById('villageSearch').value = "";
+      localStorage.removeItem('lg_user_location');
+      updateBannerAndRender();
+    }
+
+    function updateBannerAndRender() {
+      const d = districtSelect.value;
+      const c = constituencySelect.value;
+      const m = mandalSelect.value;
+      const v = villageSelect.value;
+      const banner = document.getElementById('activeLocBanner');
+
+      let parts = [];
+      if (v) parts.push(`గ్రామం: ${v}`);
+      if (m) parts.push(`మండలం: ${m}`);
+      if (c) parts.push(`నియోజకవర్గం: ${c}`);
+      if (d) parts.push(`జిల్లా: ${d}`);
+
+      if (parts.length > 0) {
+        banner.innerHTML = `<span>📍 ${parts.join(' • ')}</span><span>సేవ్ అయింది ✓</span>`;
+      } else {
+        banner.innerHTML = `<span>ప్రస్తుతం: తెలంగాణ — అన్ని జిల్లాల వార్తలు</span><span>33 జిల్లాలు</span>`;
+      }
+      renderNews();
+    }
+
+    function setCategory(cat, btn) {
+      currentCategory = cat;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderNews();
+    }
+
+    function renderNews() {
+      const feed = document.getElementById('newsFeed');
+      const d = districtSelect.value;
+      const m = mandalSelect.value;
+      const v = villageSelect.value;
+      const q = document.getElementById('villageSearch').value.trim().toLowerCase();
+
+      let filtered = sampleNews.filter(item => {
+        if (currentCategory !== 'all' && item.category !== currentCategory) return false;
+        if (d && item.district !== d && item.category === 'local') return false;
+        if (m && item.mandal !== m && item.category === 'local') return false;
+        if (v && item.village !== v && item.category === 'local') return false;
+        if (q) {
+          const hay = `${item.district} ${item.constituency} ${item.mandal} ${item.village} ${item.title} ${item.excerpt}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        feed.innerHTML = `
+          <div style="background:#fff;padding:22px;border-radius:14px;text-align:center;border:1px solid #e2e8f0;">
+            <p style="font-weight:700;font-size:15px;margin-bottom:6px;">ఈ గ్రామం / మండలంలో ప్రస్తుతం కొత్త వార్తలు లేవు</p>
+            <p style="font-size:13px;color:#64748b;margin-bottom:12px;">మీ ఊరి వార్తను మొదటిసారిగా మీరే మాకు పంపవచ్చు లేదా అన్ని జిల్లాల వార్తలు చూడండి.</p>
+            <button class="btn-read" style="background:#b91c1c;color:#fff;padding:8px 16px;" onclick="resetLocation()">అన్ని జిల్లాల వార్తలు చూపించు</button>
+          </div>`;
+        return;
+      }
+
+      feed.innerHTML = filtered.map(item => {
+        const shareMsg = encodeURIComponent(`*${item.title}*\n📍 ${item.village}, ${item.mandal} (${item.district})\n\nపూర్తి వార్త కోసం L & G న్యూస్ చూడండి:\nhttps://algmediahub.com`);
+        return `
+          <article class="news-card">
+            <div class="news-img-wrap" onclick="openArticle(${item.id})">
+              <img src="${item.img}" alt="${item.title}" loading="lazy" />
+              <span class="news-cat-tag">${item.catLabel}</span>
+              <span class="news-loc-tag">📍 ${item.village} • ${item.mandal} • ${item.district}</span>
+            </div>
+            <div class="news-body">
+              <h2 class="news-title" onclick="openArticle(${item.id})">${item.title}</h2>
+              <p class="news-excerpt">${item.excerpt}</p>
+              <div class="news-footer">
+                <span>🕒 ${item.time}</span>
+                <div class="news-btns">
+                  <button class="btn-read" onclick="openArticle(${item.id})">పూర్తి వార్త</button>
+                  <a class="btn-wa" href="https://wa.me/?text=${shareMsg}" target="_blank">📲 షేర్</a>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openArticle(id) {
+      const item = sampleNews.find(n => n.id === id);
+      if (!item) return;
+      document.getElementById('modalLoc').textContent = `📍 ${item.village} గ్రామం • ${item.mandal} మండలం • ${item.district} జిల్లా`;
+      document.getElementById('modalTitle').textContent = item.title;
+      document.getElementById('modalTime').textContent = `🕒 ${item.time} | L & G Media Hub`;
+      document.getElementById('modalImg').src = item.img;
+      document.getElementById('modalBody').textContent = item.fullText;
+      const shareMsg = encodeURIComponent(`*${item.title}*\n📍 ${item.village}, ${item.mandal} (${item.district})\n\nపూర్తి వార్త కోసం L & G న్యూస్ చూడండి:\nhttps://algmediahub.com`);
+      document.getElementById('modalWaShare').href = `https://wa.me/?text=${shareMsg}`;
+      document.getElementById('articleModal').classList.add('open');
+    }
+
+    function closeModal(e) {
+      if (!e || e.target.id === 'articleModal') {
+        document.getElementById('articleModal').classList.remove('open');
+      }
+    }
+
+    function setNavActive(el) {
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      if (el) el.classList.add('active');
+    }
+
+    function scrollToTopSection(cat, el) {
+      setNavActive(el);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      setCategory(cat, cat === 'all' ? tabBtns[0] : tabBtns[3]);
+    }
+
+    function scrollToLocation(el) {
+      setNavActive(el);
+      document.getElementById('locationSection').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function scrollToRates(el) {
+      setNavActive(el);
+      document.getElementById('ratesSection').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
