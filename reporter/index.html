@@ -104,7 +104,9 @@
       border: 2px dashed #94a3b8; border-radius: 12px; padding: 16px;
       text-align: center; background: #f8fafc; cursor: pointer; margin-bottom: 12px;
     }
-    .photo-drop img { max-height: 200px; max-width: 100%; border-radius: 8px; margin-top: 8px; display: none; }
+    .photo-drop img, .photo-drop video {
+      max-height: 220px; max-width: 100%; border-radius: 8px; margin-top: 8px; display: none;
+    }
 
     .breaking-check-box {
       background: #fef2f2; border: 1.5px solid #fca5a5; border-radius: 10px;
@@ -208,7 +210,7 @@
         <div class="field">
           <label>రిపోర్టర్ రకం ఎంచుకోండి</label>
           <select id="regType" onchange="togglePaperNameField()">
-            <option value="local">1. L &amp; G లోకల్ / సిటిజన్ రిపోర్టర్ (గ్రామ వార్తలు &amp; ఫోటోలు)</option>
+            <option value="local">1. L &amp; G లోకల్ / సిటిజన్ రిపోర్టర్ (గ్రామ వార్తలు &amp; వీడియో రీల్స్)</option>
             <option value="paper">2. ప్రింట్ / న్యూస్ పేపర్ రిపోర్టర్ (పేపర్ కటింగ్స్ విభాగం)</option>
           </select>
         </div>
@@ -307,17 +309,26 @@
         </div>
       </div>
 
-      <!-- Post Upload Card -->
+      <!-- Post Upload Card (Photo + News Reels Video Support) -->
       <div class="card">
-        <div class="card-title" id="postFormHeading">📸 కొత్త వార్త &amp; ఫోటో పోస్ట్ చేయండి</div>
+        <div class="card-title" id="postFormHeading">📸 కొత్త వార్త, ఫోటో లేదా న్యూస్ రీల్ (Video) పోస్ట్ చేయండి</div>
 
-        <div class="photo-drop" onclick="document.getElementById('postPhotoInput').click()">
-          <div style="font-size:30px;">🖼️</div>
-          <div id="photoDropLabel" style="font-weight:800;font-size:13.5px;">ఇక్కడ నొక్కి ఫోటో / పేపర్ కటింగ్ సెలెక్ట్ చేయండి</div>
-          <div style="font-size:11.5px;color:#64748b;">గ్యాలరీ లేదా కెమెరా నుండి నేరుగా అప్‌లోడ్ అవుతుంది</div>
-          <img id="photoPreview" alt="Preview" />
+        <div class="field" id="mediaTypeWrap">
+          <label>మీడియా రకం ఎంచుకోండి (Media Type)</label>
+          <select id="postMediaType" onchange="onMediaTypeChange()">
+            <option value="image">🖼️ ఫోటో వార్త (Photo News)</option>
+            <option value="video">🎬 న్యూస్ రీల్ / షార్ట్ వీడియో (Short Video - గరిష్టంగా 20 MB)</option>
+          </select>
         </div>
-        <input type="file" id="postPhotoInput" accept="image/*" style="display:none;" onchange="previewPostImage(event)" />
+
+        <div class="photo-drop" onclick="document.getElementById('postMediaInput').click()">
+          <div id="mediaDropIcon" style="font-size:30px;">🖼️</div>
+          <div id="photoDropLabel" style="font-weight:800;font-size:13.5px;">ఇక్కడ నొక్కి ఫోటో సెలెక్ట్ చేయండి</div>
+          <div id="mediaDropHint" style="font-size:11.5px;color:#64748b;">గ్యాలరీ లేదా కెమెరా నుండి నేరుగా అప్‌లోడ్ అవుతుంది</div>
+          <img id="photoPreview" alt="Preview" />
+          <video id="videoPreview" controls playsinline></video>
+        </div>
+        <input type="file" id="postMediaInput" accept="image/*" style="display:none;" onchange="previewPostMedia(event)" />
 
         <div class="field" id="postCatWrap">
           <label>వార్త విభాగం (Category)</label>
@@ -432,7 +443,7 @@
     };
 
     let currentReporter = JSON.parse(localStorage.getItem('lg_reporter_session') || 'null');
-    let selectedPhotoFile = null;
+    let selectedMediaFile = null;
     let isEmailVerified = false;
     let verifiedEmailAddress = '';
     let forgotVerifiedEmail = '';
@@ -504,7 +515,6 @@
       const btn = document.getElementById('sendForgotOtpBtn');
       btn.disabled = true; btn.textContent = 'చెక్ చేస్తోంది...';
 
-      // Check if email exists in reporters table
       const { data: repData } = await db.from('reporters').select('id').ilike('email', email).limit(1);
       if (!repData || repData.length === 0) {
         btn.disabled = false; btn.textContent = 'OTP పంపండి';
@@ -739,23 +749,64 @@
 
       if (isPaper) {
         document.getElementById('postFormHeading').textContent = '📰 పేపర్ కటింగ్ & వార్త అప్‌లోడ్ చేయండి';
+        document.getElementById('mediaTypeWrap').style.display = 'none';
+        document.getElementById('postMediaType').value = 'image';
+        document.getElementById('postMediaInput').accept = 'image/*';
         document.getElementById('photoDropLabel').textContent = 'ఇక్కడ నొక్కి పేపర్ కటింగ్ ఫోటో సెలెక్ట్ చేయండి';
         document.getElementById('postCatWrap').style.display = 'none';
       } else {
-        document.getElementById('postFormHeading').textContent = '📸 కొత్త వార్త & ఫోటో పోస్ట్ చేయండి';
-        document.getElementById('photoDropLabel').textContent = 'ఇక్కడ నొక్కి వార్త ఫోటో సెలెక్ట్ చేయండి';
+        document.getElementById('postFormHeading').textContent = '📸 కొత్త వార్త, ఫోటో లేదా రీల్ వీడియో పోస్ట్ చేయండి';
+        document.getElementById('mediaTypeWrap').style.display = 'block';
         document.getElementById('postCatWrap').style.display = 'block';
+        onMediaTypeChange();
       }
       await loadReporterPosts();
     }
 
-    function previewPostImage(event) {
+    function onMediaTypeChange() {
+      const mType = document.getElementById('postMediaType').value;
+      const inputEl = document.getElementById('postMediaInput');
+      selectedMediaFile = null;
+      document.getElementById('photoPreview').style.display = 'none';
+      document.getElementById('videoPreview').style.display = 'none';
+
+      if (mType === 'video') {
+        inputEl.accept = 'video/*';
+        document.getElementById('mediaDropIcon').textContent = '🎬';
+        document.getElementById('photoDropLabel').textContent = 'ఇక్కడ నొక్కి షార్ట్ న్యూస్ వీడియో (Reel) సెలెక్ట్ చేయండి';
+        document.getElementById('mediaDropHint').textContent = '15–60 సెకన్ల వీడియో (గరిష్టంగా 20 MB లోపు)';
+      } else {
+        inputEl.accept = 'image/*';
+        document.getElementById('mediaDropIcon').textContent = '🖼️';
+        document.getElementById('photoDropLabel').textContent = 'ఇక్కడ నొక్కి వార్త ఫోటో సెలెక్ట్ చేయండి';
+        document.getElementById('mediaDropHint').textContent = 'గ్యాలరీ లేదా కెమెరా నుండి నేరుగా అప్‌లోడ్ అవుతుంది';
+      }
+    }
+
+    function previewPostMedia(event) {
       const file = event.target.files[0];
       if (!file) return;
-      selectedPhotoFile = file;
-      const preview = document.getElementById('photoPreview');
-      preview.src = URL.createObjectURL(file);
-      preview.style.display = 'inline-block';
+
+      const mType = document.getElementById('postMediaType').value;
+      if (mType === 'video' && file.size > 20 * 1024 * 1024) {
+        alert('వీడియో సైజు 20 MB కంటే ఎక్కువగా ఉంది! దయచేసి 60 సెకన్ల లోపు చిన్న వీడియో ఎంచుకోండి.');
+        event.target.value = '';
+        return;
+      }
+
+      selectedMediaFile = file;
+      const imgPrev = document.getElementById('photoPreview');
+      const vidPrev = document.getElementById('videoPreview');
+
+      if (mType === 'video') {
+        imgPrev.style.display = 'none';
+        vidPrev.src = URL.createObjectURL(file);
+        vidPrev.style.display = 'inline-block';
+      } else {
+        vidPrev.style.display = 'none';
+        imgPrev.src = URL.createObjectURL(file);
+        imgPrev.style.display = 'inline-block';
+      }
     }
 
     async function submitReporterPost() {
@@ -763,24 +814,27 @@
       const title = document.getElementById('postTitle').value.trim();
       const matter = document.getElementById('postMatter').value.trim();
       const isBreaking = document.getElementById('isBreakingCheck').checked;
+      const mediaType = currentReporter.reporter_type === 'paper' ? 'image' : document.getElementById('postMediaType').value;
       const category = currentReporter.reporter_type === 'paper' ? 'paper' : document.getElementById('postCategory').value;
 
-      if (!selectedPhotoFile) { alert('ముందుగా ఫోటో లేదా పేపర్ కటింగ్ సెలెక్ట్ చేయండి.'); return; }
+      if (!selectedMediaFile) { alert('ముందుగా ఫోటో లేదా వీడియో సెలెక్ట్ చేయండి.'); return; }
       if (!title || !matter) { alert('హెడ్‌లైన్ మరియు పూర్తి మ్యాటర్ రాయండి.'); return; }
 
       const btn = document.getElementById('submitPostBtn');
-      btn.disabled = true; btn.textContent = 'ఫోటో అప్‌లోడ్ అవుతోంది...';
+      btn.disabled = true;
+      btn.textContent = mediaType === 'video' ? 'రీల్ వీడియో అప్‌లోడ్ అవుతోంది...' : 'ఫోటో అప్‌లోడ్ అవుతోంది...';
 
-      const ext = selectedPhotoFile.name.split('.').pop() || 'jpg';
+      const ext = selectedMediaFile.name.split('.').pop() || (mediaType === 'video' ? 'mp4' : 'jpg');
       const fileName = `${currentReporter.reporter_code}_${Date.now()}.${ext}`;
-      const { error: upErr } = await db.storage.from('news-images').upload(fileName, selectedPhotoFile);
+      const { error: upErr } = await db.storage.from('news-images').upload(fileName, selectedMediaFile);
 
       if (upErr) {
         btn.disabled = false; btn.textContent = 'అప్రూవల్ కోసం సబ్మిట్ చేయండి 📤';
-        alert('ఫోటో అప్‌లోడ్ లోపం: ' + upErr.message); return;
+        alert('అప్‌లోడ్ లోపం: ' + upErr.message); return;
       }
 
       const { data: pubUrlData } = db.storage.from('news-images').getPublicUrl(fileName);
+      const uploadedUrl = pubUrlData.publicUrl;
 
       const { error: insErr } = await db.from('news_posts').insert([{
         reporter_code: currentReporter.reporter_code,
@@ -794,7 +848,9 @@
         category: category,
         title: title,
         full_text: matter,
-        img_url: pubUrlData.publicUrl,
+        media_type: mediaType,
+        img_url: mediaType === 'image' ? uploadedUrl : 'https://placehold.co/600x400/0f172a/fbbf24.png?text=L%26G+NEWS+REEL',
+        video_url: mediaType === 'video' ? uploadedUrl : null,
         status: 'pending',
         is_breaking: isBreaking,
         breaking_approved: false,
@@ -810,7 +866,8 @@
       document.getElementById('postMatter').value = '';
       document.getElementById('isBreakingCheck').checked = false;
       document.getElementById('photoPreview').style.display = 'none';
-      selectedPhotoFile = null;
+      document.getElementById('videoPreview').style.display = 'none';
+      selectedMediaFile = null;
       await loadReporterPosts();
     }
 
@@ -842,6 +899,7 @@
           statusHtml = `<span class="status-pill status-rejected">❌ తిరస్కరించబడింది</span>`;
         }
         const pts = calcPoints(p.status, p.views);
+        const isVideo = p.media_type === 'video';
         return `
           <div style="border:1px solid #e2e8f0;border-radius:10px;padding:10px;background:#f8fafc;">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
@@ -851,7 +909,7 @@
             <div style="display:flex;gap:10px;align-items:center;">
               <img src="${p.img_url}" style="width:68px;height:68px;object-fit:cover;border-radius:8px;flex-shrink:0;" />
               <div>
-                <div style="font-weight:800;font-size:13.5px;margin-bottom:4px;">${p.title}</div>
+                <div style="font-weight:800;font-size:13.5px;margin-bottom:4px;">${isVideo ? '🎬 ' : ''}${p.title}</div>
                 <div style="font-size:12px;font-weight:700;color:#0f172a;">
                   👁️ ${p.views || 0} వ్యూస్ &nbsp;|&nbsp; <span style="color:#b45309;">⭐ +${pts} పాయింట్స్</span>
                 </div>
