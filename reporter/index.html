@@ -108,6 +108,32 @@
       max-height: 220px; max-width: 100%; border-radius: 8px; margin-top: 8px; display: none;
     }
 
+    /* Location Tagging Box CSS */
+    .tag-box {
+      background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 10px;
+      padding: 11px 12px; margin-bottom: 12px;
+    }
+    .tag-box-title {
+      font-size: 13px; font-weight: 800; color: #166534; margin-bottom: 4px;
+    }
+    .tag-box-hint {
+      font-size: 11px; color: #15803d; margin-bottom: 8px;
+    }
+    .tag-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 7px;
+    }
+    .tag-option {
+      display: flex; align-items: center; gap: 7px; background: #fff;
+      border: 1px solid #bbf7d0; padding: 7px 9px; border-radius: 8px;
+      font-size: 12.5px; font-weight: 700; color: #0f172a; cursor: pointer;
+    }
+    .tag-option input { width: 16px; height: 16px; accent-color: #16a34a; }
+    .tag-chip {
+      display: inline-block; background: #e2e8f0; color: #334155;
+      font-size: 10.5px; font-weight: 700; padding: 2px 6px; border-radius: 5px; margin: 2px 3px 0 0;
+    }
+    .tag-chip.approved { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+
     .breaking-check-box {
       background: #fef2f2; border: 1.5px solid #fca5a5; border-radius: 10px;
       padding: 10px 12px; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; cursor: pointer;
@@ -349,6 +375,34 @@
           <textarea id="postMatter" rows="4" placeholder="పూర్తి వార్త వివరాలను ఇక్కడ రాయండి..."></textarea>
         </div>
 
+        <!-- NEW: Multi-Level Location Tagging Box -->
+        <div class="tag-box">
+          <div class="tag-box-title">📍 ఈ వార్త ఏ స్థాయిలలో కనిపించాలి? (Location Tags)</div>
+          <div class="tag-box-hint">వార్త ప్రాముఖ్యతను బట్టి ట్యాగ్‌లు ఎంచుకోండి (అడ్మిన్ అప్రూవల్ తర్వాత ఎంచుకున్న పేజీలలో మాత్రమే కనిపిస్తుంది):</div>
+          <div class="tag-grid">
+            <label class="tag-option">
+              <input type="checkbox" name="location_tag" value="national" />
+              <span>దేశం (National)</span>
+            </label>
+            <label class="tag-option">
+              <input type="checkbox" name="location_tag" value="telangana" />
+              <span>తెలంగాణ (State)</span>
+            </label>
+            <label class="tag-option">
+              <input type="checkbox" name="location_tag" value="district" checked />
+              <span>జిల్లా (District)</span>
+            </label>
+            <label class="tag-option">
+              <input type="checkbox" name="location_tag" value="constituency" checked />
+              <span>నియోజకవర్గం</span>
+            </label>
+            <label class="tag-option" style="grid-column: span 2;">
+              <input type="checkbox" name="location_tag" value="village" checked />
+              <span>గ్రామం (Village)</span>
+            </label>
+          </div>
+        </div>
+
         <!-- Breaking News Checkbox -->
         <label class="breaking-check-box">
           <input type="checkbox" id="isBreakingCheck" />
@@ -377,6 +431,14 @@
     const SUPABASE_URL = 'https://wyaldudstzybiezrfdii.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_SO_seLVHlImC8Fr_K5pTgA_jDz2IWmh';
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    const tagLabels = {
+      national: 'దేశం',
+      telangana: 'తెలంగాణ',
+      district: 'జిల్లా',
+      constituency: 'నియోజకవర్గం',
+      village: 'గ్రామం'
+    };
 
     const telanganaData = {
       "రాజన్న సిరిసిల్ల": {
@@ -817,8 +879,12 @@
       const mediaType = currentReporter.reporter_type === 'paper' ? 'image' : document.getElementById('postMediaType').value;
       const category = currentReporter.reporter_type === 'paper' ? 'paper' : document.getElementById('postCategory').value;
 
+      // Get selected location tags
+      const selectedTags = Array.from(document.querySelectorAll('input[name="location_tag"]:checked')).map(el => el.value);
+
       if (!selectedMediaFile) { alert('ముందుగా ఫోటో లేదా వీడియో సెలెక్ట్ చేయండి.'); return; }
       if (!title || !matter) { alert('హెడ్‌లైన్ మరియు పూర్తి మ్యాటర్ రాయండి.'); return; }
+      if (selectedTags.length === 0) { alert('దయచేసి కనీసం ఒక లొకేషన్ ట్యాగ్ (దేశం, తెలంగాణ, జిల్లా, నియోజకవర్గం, గ్రామం) ఎంచుకోండి.'); return; }
 
       const btn = document.getElementById('submitPostBtn');
       btn.disabled = true;
@@ -854,6 +920,8 @@
         status: 'pending',
         is_breaking: isBreaking,
         breaking_approved: false,
+        requested_tags: selectedTags,
+        approved_tags: [],
         views: 0,
         earned_points: 0
       }]);
@@ -861,7 +929,7 @@
       btn.disabled = false; btn.textContent = 'అప్రూవల్ కోసం సబ్మిట్ చేయండి 📤';
       if (insErr) { alert('పోస్ట్ సబ్మిట్ లోపం: ' + insErr.message); return; }
 
-      alert('✅ మీ పోస్ట్ విజయవంతంగా సబ్మిట్ అయింది! అడ్మిన్ అప్రూవల్ అయిన వెంటనే లైవ్ అవుతుంది.');
+      alert('✅ మీ పోస్ట్ విజయవంతంగా సబ్మిట్ అయింది! అడ్మిన్ అప్రూవల్ అయిన వెంటనే ఎంచుకున్న స్థాయిలలో లైవ్ అవుతుంది.');
       document.getElementById('postTitle').value = '';
       document.getElementById('postMatter').value = '';
       document.getElementById('isBreakingCheck').checked = false;
@@ -898,6 +966,17 @@
         } else if (p.status === 'rejected') {
           statusHtml = `<span class="status-pill status-rejected">❌ తిరస్కరించబడింది</span>`;
         }
+
+        // Render Location Tags
+        const reqTags = Array.isArray(p.requested_tags) ? p.requested_tags : [];
+        const appTags = Array.isArray(p.approved_tags) ? p.approved_tags : [];
+        let tagsHtml = '';
+        if (p.status === 'approved' && appTags.length > 0) {
+          tagsHtml = appTags.map(t => `<span class="tag-chip approved">✅ ${tagLabels[t] || t}</span>`).join('');
+        } else if (reqTags.length > 0) {
+          tagsHtml = reqTags.map(t => `<span class="tag-chip">📍 ${tagLabels[t] || t}</span>`).join('');
+        }
+
         const pts = calcPoints(p.status, p.views);
         const isVideo = p.media_type === 'video';
         return `
@@ -910,6 +989,7 @@
               <img src="${p.img_url}" style="width:68px;height:68px;object-fit:cover;border-radius:8px;flex-shrink:0;" />
               <div>
                 <div style="font-weight:800;font-size:13.5px;margin-bottom:4px;">${isVideo ? '🎬 ' : ''}${p.title}</div>
+                <div style="margin-bottom:4px;">${tagsHtml}</div>
                 <div style="font-size:12px;font-weight:700;color:#0f172a;">
                   👁️ ${p.views || 0} వ్యూస్ &nbsp;|&nbsp; <span style="color:#b45309;">⭐ +${pts} పాయింట్స్</span>
                 </div>
