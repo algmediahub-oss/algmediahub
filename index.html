@@ -239,6 +239,23 @@
       padding: 11px; border-radius: 9px; font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer;
     }
 
+    /* AI Summary Button & Box */
+    .btn-ai-summary {
+      width: 100%;
+      background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+      color: #fff; border: none; padding: 10px 14px; border-radius: 10px;
+      font-family: inherit; font-size: 13.5px; font-weight: 800;
+      cursor: pointer; margin: 10px 0 6px;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      box-shadow: 0 2px 8px rgba(79,70,229,0.28);
+    }
+    .btn-ai-summary:disabled { opacity: 0.7; cursor: wait; }
+    .ai-summary-box {
+      background: #eef2ff; border: 1.5px solid #c7d2fe; border-radius: 10px;
+      padding: 12px; margin: 6px 0 12px; font-size: 14px; line-height: 1.65;
+      color: #1e1b4b; white-space: pre-line;
+    }
+
     /* Full Screen Vertical Reels Container */
     .reels-wrapper {
       height: calc(100vh - 140px);
@@ -580,6 +597,13 @@
       <h2 id="modalTitle" style="font-size:19px;font-weight:800;margin-top:6px;line-height:1.35;"></h2>
       <div id="modalMeta" style="font-size:12px;color:#64748b;margin-top:4px;"></div>
       <div id="modalMediaWrap"></div>
+
+      <!-- AI 3-Point Summary Button & Output -->
+      <button id="aiSummaryBtn" class="btn-ai-summary" onclick="summarizeCurrentArticle()">
+        ⚡ AI తో 3 పాయింట్లలో చదవండి
+      </button>
+      <div id="modalAiSummaryBox" class="ai-summary-box" style="display:none;"></div>
+
       <div id="modalBody" class="modal-full-text"></div>
       <div style="margin-top:16px;">
         <a id="modalWaShare" class="btn-wa" style="width:100%;justify-content:center;padding:11px;font-size:14px;" target="_blank">📲 WhatsApp లో షేర్ చేయండి</a>
@@ -648,6 +672,8 @@
     const SUPABASE_KEY = 'sb_publishable_SO_seLVHlImC8Fr_K5pTgA_jDz2IWmh';
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
     const ADMIN_SECRET = 'LGADMIN2026';
+    const AI_WORKER_URL = 'https://lg-ai-helper.algmediahub.workers.dev';
+    let currentModalArticleText = '';
 
     const ALL_TAG_KEYS = ['national', 'telangana', 'district', 'constituency', 'village'];
     const tagLabels = {
@@ -1043,6 +1069,15 @@
         mediaWrap.innerHTML = `<img src="${item.img_url}" class="modal-img" alt="News" />`;
       }
 
+      // Reset AI Summary box for each new article
+      currentModalArticleText = `${item.title}\n\n${item.full_text}`;
+      const sumBtn = document.getElementById('aiSummaryBtn');
+      const sumBox = document.getElementById('modalAiSummaryBox');
+      sumBtn.disabled = false;
+      sumBtn.textContent = '⚡ AI తో 3 పాయింట్లలో చదవండి';
+      sumBox.style.display = 'none';
+      sumBox.textContent = '';
+
       document.getElementById('modalBody').textContent = item.full_text;
       const shareMsg = encodeURIComponent(`*${item.title}*\n\nపూర్తి వార్త L & G News లో చూడండి:\nhttps://algmediahub.com`);
       document.getElementById('modalWaShare').href = `https://wa.me/?text=${shareMsg}`;
@@ -1051,6 +1086,50 @@
       await db.from('news_posts').update({ views: newViews, earned_points: newPostPoints }).eq('id', id);
       await syncReporterTotalPoints(item.reporter_code);
       renderNews();
+    }
+
+    // AI 3-Point News Summarizer
+    async function summarizeCurrentArticle() {
+      if (!currentModalArticleText) return;
+      const btn = document.getElementById('aiSummaryBtn');
+      const box = document.getElementById('modalAiSummaryBox');
+
+      btn.disabled = true;
+      btn.textContent = '⏳ AI సారాంశం సిద్ధం చేస్తోంది...';
+      box.style.display = 'none';
+
+      try {
+        const res = await fetch(AI_WORKER_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text: currentModalArticleText, mode: 'summary' })
+        });
+        const data = await res.json();
+
+        let summaryText = '';
+        if (data.outputs && Array.isArray(data.outputs)) {
+          const textOutput = data.outputs.find(o => o.text || (o.content && Array.isArray(o.content)));
+          if (textOutput?.text) summaryText = textOutput.text;
+          else if (textOutput?.content?.[0]?.text) summaryText = textOutput.content[0].text;
+        } else if (data.candidates?.[0]?.content?.parts?.[0]?.text) {
+          summaryText = data.candidates[0].content.parts[0].text;
+        } else if (data.text) {
+          summaryText = data.text;
+        }
+
+        if (summaryText) {
+          box.textContent = `✨ AI 3-పాయింట్ల సారాంశం:\n\n${summaryText.trim()}`;
+          box.style.display = 'block';
+          btn.textContent = '✅ సారాంశం సిద్ధంగా ఉంది';
+        } else {
+          throw new Error('Empty AI response');
+        }
+      } catch (err) {
+        box.textContent = '⚠️ సారాంశం తీసుకురావడంలో సమస్య వచ్చింది. కాసేపటి తర్వాత మళ్లీ ప్రయత్నించండి.';
+        box.style.display = 'block';
+        btn.disabled = false;
+        btn.textContent = '⚡ మళ్లీ ప్రయత్నించండి';
+      }
     }
 
     async function syncReporterTotalPoints(repCode) {
